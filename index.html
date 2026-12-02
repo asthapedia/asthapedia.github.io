@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asthapedia — Cloud Phone, App Premium & Layanan Digital Otomatis</title>
+  <title>Asthapedia — Digital Store & Cloud Phone Otomatis</title>
   <meta name="description" content="Asthapedia menyediakan voucher resmi Redfinger Cloud Phone, aplikasi premium bergaransi, dan nomor virtual OTP otomatis 24/7." />
   <style>
     :root {
@@ -17,327 +17,275 @@
       --text-muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
       background-color: var(--bg-dark);
       background-image: 
         radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
-        radial-gradient(circle at 85% 18%, rgba(168, 85, 247, 0.20) 0%, transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+        radial-gradient(circle at 85% 18%, rgba(168, 85, 247, 0.20) 0%, transparent 45%);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.5;
     }
     a { text-decoration: none; color: inherit; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
 
     header {
-      position: sticky; top: 0; z-index: 100;
+      position: sticky; top: 0; z-index: 50;
       background: rgba(6, 8, 22, 0.85);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-glow);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
     .brand {
-      font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px;
+      font-size: 1.35rem; font-weight: 800;
       background: linear-gradient(90deg, #7dd3fc, #a5b4fc, #d8b4fe);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      display: flex; align-items: center; gap: 9px;
+      display: flex; align-items: center; gap: 8px;
     }
-    .brand-dot {
-      width: 11px; height: 11px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--sky), var(--purple));
-      box-shadow: 0 0 14px var(--sky);
-    }
-    .nav-links { display: flex; gap: 22px; font-size: 0.9rem; color: var(--text-muted); }
-    .nav-links a:hover { color: var(--sky); }
-    @media (max-width: 768px) { .nav-links { display: none; } }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--sky), var(--purple)); box-shadow: 0 0 12px var(--sky); }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
-      transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; border: none;
+      padding: 11px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; border: none; transition: transform 0.2s, opacity 0.2s;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #4f46e5, #9333ea);
-      color: #fff; box-shadow: 0 6px 22px rgba(99, 102, 241, 0.45);
-    }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.05); color: #e2e8f0;
-      border: 1px solid var(--border-glow);
-    }
-    .btn-sm { padding: 9px 16px; font-size: 0.85rem; border-radius: 10px; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #4f46e5, #9333ea); color: #fff; box-shadow: 0 4px 18px rgba(99, 102, 241, 0.4); }
+    .btn-outline { background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border-glow); }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; border-radius: 10px; }
     .btn-full { width: 100%; }
 
-    .hero { text-align: center; padding: 68px 0 52px; max-width: 760px; margin: 0 auto; }
+    .hero { text-align: center; padding: 48px 0 32px; max-width: 680px; margin: 0 auto; }
     .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-      background: rgba(56, 189, 248, 0.12); color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; background: rgba(56, 189, 248, 0.12); color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 14px;
     }
-    .pulse { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.2; margin-bottom: 18px; }
-    .hero h1 span {
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+    .hero h1 { font-size: clamp(1.75rem, 5vw, 2.6rem); font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+    .hero h1 span { background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--text-muted); font-size: 0.95rem; }
 
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 56px; }
-    .stat-box { background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 16px; padding: 18px; text-align: center; }
-    .stat-box strong { display: block; font-size: 1.25rem; color: #fff; margin-bottom: 2px; }
-    .stat-box span { font-size: 0.82rem; color: var(--text-muted); }
+    /* Grid Katalog Ringkas (Klik untuk Detail) */
+    .sec-title { font-size: 1.3rem; font-weight: 800; margin: 28px 0 14px; display: flex; align-items: center; justify-content: space-between; }
+    .sec-title span { font-size: 0.8rem; font-weight: 500; color: var(--sky); }
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (min-width: 768px) { .prod-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
 
-    .section { padding: 36px 0; }
-    .sec-head { text-align: center; max-width: 620px; margin: 0 auto 32px; }
-    .sec-head h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; }
-    .sec-head p { color: var(--text-muted); font-size: 0.95rem; }
+    .prod-card {
+      background: linear-gradient(180deg, rgba(22, 28, 66, 0.9), rgba(12, 16, 40, 0.98));
+      border: 1px solid var(--border-glow); border-radius: 18px; padding: 18px 16px;
+      cursor: pointer; position: relative; transition: all 0.22s;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .prod-card:hover { border-color: #a855f7; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(99, 102, 241, 0.25); }
+    .prod-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(168,85,247,0.25));
+      border: 1px solid rgba(129,140,248,0.35);
+      display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 12px;
+    }
+    .prod-cat { font-size: 0.7rem; font-weight: 700; color: var(--sky); text-transform: uppercase; letter-spacing: 0.5px; }
+    .prod-name { font-size: 1.02rem; font-weight: 700; margin: 4px 0 8px; color: #fff; }
+    .prod-price { font-size: 1.1rem; font-weight: 800; color: #c084fc; }
+    .prod-tap { font-size: 0.75rem; color: var(--text-muted); margin-top: 10px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 8px; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-    .card {
-      background: linear-gradient(180deg, rgba(22, 28, 66, 0.88), rgba(12, 16, 40, 0.96));
-      border: 1px solid var(--border-glow); border-radius: 20px; padding: 26px;
-      display: flex; flex-direction: column; justify-content: space-between; position: relative;
-      transition: border-color 0.25s, transform 0.25s;
+    /* Modal Pop-up Detail Produk */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 5, 15, 0.82); backdrop-filter: blur(8px);
+      z-index: 200; display: none; align-items: center; justify-content: center; padding: 18px;
     }
-    .card:hover { border-color: rgba(168, 85, 247, 0.65); transform: translateY(-4px); }
-    .card.featured { border: 1.5px solid #818cf8; box-shadow: 0 10px 35px rgba(99, 102, 241, 0.25); }
-    .ribbon {
-      position: absolute; top: 18px; right: 18px;
-      background: linear-gradient(90deg, #4f46e5, #9333ea);
-      color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    .modal-backdrop.active { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-box {
+      background: #0d112b; border: 1.5px solid #6366f1; border-radius: 22px;
+      max-width: 440px; width: 100%; padding: 24px; position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
-    .cat-tag { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--sky); margin-bottom: 8px; }
-    .card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
-    .price { font-size: 1.65rem; font-weight: 800; color: #fff; margin: 12px 0; }
-    .price small { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
-    .feat-list { list-style: none; margin: 14px 0 24px; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: #cbd5e1; }
-    .feat-list li::before { content: "✓ "; color: #38bdf8; font-weight: 800; margin-right: 6px; }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+      border-radius: 50%; background: rgba(255,255,255,0.08); color: #fff;
+      border: none; font-size: 1.1rem; cursor: pointer;
+    }
+    .modal-list { list-style: none; margin: 16px 0 22px; display: flex; flex-direction: column; gap: 9px; font-size: 0.9rem; color: #cbd5e1; }
+    .modal-list li::before { content: "✓ "; color: #38bdf8; font-weight: 800; margin-right: 6px; }
 
-    .step-num {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--indigo), var(--purple));
-      display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 14px;
+    /* Accordion Kebijakan Ringkas (Standar Duitku) */
+    .policy-sec { margin-top: 44px; }
+    details {
+      background: var(--bg-card); border: 1px solid var(--border-glow);
+      border-radius: 14px; padding: 15px 18px; margin-bottom: 10px;
     }
-    .info-box { background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 18px; padding: 24px; margin-bottom: 16px; }
-    .info-box h3 { font-size: 1.05rem; color: #e0e7ff; margin-bottom: 8px; }
-    .info-box p, .info-box li { font-size: 0.9rem; color: var(--text-muted); }
-    .info-box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+    summary { font-weight: 700; font-size: 0.95rem; cursor: pointer; color: #e0e7ff; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: "+"; font-size: 1.2rem; color: var(--sky); }
+    details[open] summary::after { content: "−"; }
+    details p, details ul { margin-top: 10px; font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; }
+    details ul { padding-left: 18px; }
 
-    .merchant-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .merchant-item span { display: block; font-size: 0.78rem; color: var(--sky); font-weight: 600; }
-    .merchant-item strong { font-size: 0.92rem; color: #f1f5f9; }
-    footer { border-top: 1px solid var(--border-glow); padding: 32px 0; text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 40px; }
+    footer { text-align: center; padding: 28px 0; font-size: 0.8rem; color: var(--text-muted); margin-top: 24px; border-top: 1px solid var(--border-glow); }
   </style>
-</head>
-<body>
+  </head>
+  <body>
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand"><span class="brand-dot"></span> Asthapedia</a>
-      <nav class="nav-links">
-        <a href="#katalog">Katalog Produk</a>
-        <a href="#cara-beli">Cara Pembelian</a>
-        <a href="#faq">FAQ</a>
-        <a href="#kebijakan">Syarat & Kebijakan</a>
-      </nav>
-      <a href="https://discord.gg/9STUeEFAXa" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Order via Discord</a>
+      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka Discord</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="badge"><span class="pulse"></span> Sistem Otomatis 24/7 • Pembayaran QRIS Instan</div>
-      <h1>Platform Digital <span>Cloud Phone, App Premium</span> & OTP Virtual</h1>
-      <p>Asthapedia menghadirkan layanan kode voucher resmi Redfinger Cloud Phone, langganan aplikasi premium bergaransi, serta nomor virtual (Nokos) verifikasi akun dengan proses cepat dan transparan.</p>
-      <div class="hero-actions">
-        <a href="#katalog" class="btn btn-primary">Lihat Katalog Produk</a>
-        <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Admin</a>
-      </div>
+      <div class="badge"><span class="pulse"></span> Otomatis 24/7 • Pembayaran QRIS</div>
+      <h1>Katalog Digital <span>Asthapedia</span></h1>
+      <p>Ketuk produk di bawah untuk melihat detail layanan, spesifikasi, dan cara pemesanan instan.</p>
     </section>
 
-    <section class="stats">
-      <div class="stat-box"><strong>&lt; 1 Menit</strong><span>Pengiriman Kode Otomatis</span></div>
-      <div class="stat-box"><strong>100% Resmi</strong><span>Kode Redeem Legal & Valid</span></div>
-      <div class="stat-box"><strong>QRIS Support</strong><span>Semua E-Wallet & M-Banking</span></div>
-      <div class="stat-box"><strong>Full Garansi</strong><span>Dukungan Admin Responsif</span></div>
-    </section>
-
-    <section id="katalog" class="section">
-      <div class="sec-head">
-        <h2>Katalog Produk & Layanan</h2>
-        <p>Pilih layanan digital sesuai kebutuhan Anda. Transaksi diproses otomatis melalui sistem bot resmi kami.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div>
-            <div class="cat-tag">Redfinger Cloud Phone</div>
-            <h3>Paket VIP 7 Hari</h3>
-            <div class="price">Rp 19.000 <small>/ 7 hari</small></div>
-            <ul class="feat-list">
-              <li>12 Digit Kode Redeem Resmi</li>
-              <li>Server Singapore / Asia Stabil</li>
-              <li>Akses Cloud Android 24 Jam Nonstop</li>
-              <li>Kode Terkirim Otomatis via DM Discord</li>
-            </ul>
-          </div>
-          <a href="https://discord.gg/9STUeEFAXa" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">Pesan VIP 7 Hari</a>
+    <div class="sec-title">Pilih Produk <span>Ketuk kartu untuk detail</span></div>
+    <div class="prod-grid">
+      <!-- Kartu 1 -->
+      <div class="prod-card" onclick="openModal(0)">
+        <div>
+          <div class="prod-icon">☁️</div>
+          <div class="prod-cat">Redfinger</div>
+          <div class="prod-name">VIP 7 Hari</div>
+          <div class="prod-price">Rp 19.000</div>
         </div>
+        <div class="prod-tap"><span>Lihat Detail</span><span>→</span></div>
+      </div>
 
-        <div class="card featured">
-          <span class="ribbon">Paling Laris</span>
-          <div>
-            <div class="cat-tag">Redfinger Cloud Phone</div>
-            <h3>Paket VIP 30 Hari</h3>
-            <div class="price">Rp 58.000 <small>/ 30 hari</small></div>
-            <ul class="feat-list">
-              <li>12 Digit Kode Redeem Resmi</li>
-              <li>Server Singapore / Asia Prioritas</li>
-              <li>Hemat Lebih Banyak untuk Pemakaian Bulanan</li>
-              <li>Garansi Kode Valid 100%</li>
-            </ul>
-          </div>
-          <a href="https://discord.gg/9STUeEFAXa" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Pesan VIP 30 Hari</a>
+      <!-- Kartu 2 -->
+      <div class="prod-card" style="border-color:#818cf8" onclick="openModal(1)">
+        <div>
+          <div class="prod-icon">🚀</div>
+          <div class="prod-cat">Redfinger • Terlaris</div>
+          <div class="prod-name">VIP 30 Hari</div>
+          <div class="prod-price">Rp 58.000</div>
         </div>
+        <div class="prod-tap"><span>Lihat Detail</span><span>→</span></div>
+      </div>
 
-        <div class="card">
-          <div>
-            <div class="cat-tag">Aplikasi Premium</div>
-            <h3>Hiburan & Produktivitas</h3>
-            <div class="price">Mulai Rp 10.000 <small>/ bulan</small></div>
-            <ul class="feat-list">
-              <li>Spotify, YouTube, Netflix, Canva, CapCut</li>
-              <li>Akun Sharing & Private Resmi</li>
-              <li>Garansi Penuh Selama Masa Aktif</li>
-              <li>Proses Aktivasi Cepat</li>
-            </ul>
-          </div>
-          <a href="https://discord.gg/9STUeEFAXa" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">Cek Stok App Premium</a>
+      <!-- Kartu 3 -->
+      <div class="prod-card" onclick="openModal(2)">
+        <div>
+          <div class="prod-icon">🎬</div>
+          <div class="prod-cat">App Premium</div>
+          <div class="prod-name">Streaming & Kerja</div>
+          <div class="prod-price">Mulai Rp 10.000</div>
         </div>
+        <div class="prod-tap"><span>Lihat Detail</span><span>→</span></div>
+      </div>
 
-        <div class="card">
-          <div>
-            <div class="cat-tag">Nomor Virtual (Nokos)</div>
-            <h3>Layanan Verifikasi OTP</h3>
-            <div class="price">Mulai Rp 2.000 <small>/ OTP</small></div>
-            <ul class="feat-list">
-              <li>Tersedia Nomor Indonesia & Mancanegara</li>
-              <li>Mendukung Berbagai Aplikasi & Platform</li>
-              <li>Saldo Otomatis Kembali Jika OTP Gagal Masuk</li>
-              <li>Layanan Mandiri 24 Jam</li>
-            </ul>
-          </div>
-          <a href="https://discord.gg/9STUeEFAXa" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">Pesan Nomor Virtual</a>
+      <!-- Kartu 4 -->
+      <div class="prod-card" onclick="openModal(3)">
+        <div>
+          <div class="prod-icon">📲</div>
+          <div class="prod-cat">Nomor Virtual</div>
+          <div class="prod-name">Nokos OTP</div>
+          <div class="prod-price">Mulai Rp 2.000</div>
         </div>
+        <div class="prod-tap"><span>Lihat Detail</span><span>→</span></div>
       </div>
-    </section>
+    </div>
 
-    <section id="cara-beli" class="section">
-      <div class="sec-head">
-        <h2>Alur Transaksi Otomatis</h2>
-        <p>Tiga langkah mudah mendapatkan produk digital di Asthapedia.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div>
-            <div class="step-num">1</div>
-            <h3>Masuk ke Server Discord</h3>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">Klik tombol pemesanan untuk masuk ke server Discord Asthapedia dan pilih produk pada channel katalog otomatis.</p>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="step-num">2</div>
-            <h3>Bayar via QRIS</h3>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">Sistem akan membuatkan kode QRIS nominal pas. Lakukan pembayaran melalui DANA, OVO, GoPay, ShopeePay, atau Mobile Banking.</p>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <div class="step-num">3</div>
-            <h3>Terima Produk Otomatis</h3>
-            <p style="color: var(--text-muted); font-size: 0.92rem;">Segera setelah pembayaran terverifikasi, bot akan mengirimkan kode voucher atau detail pesanan langsung ke Direct Message (DM) Anda.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- Bagian Informasi & Kebijakan (Bisa Diklik/Buka Tutup) -->
+    <section class="policy-sec">
+      <div class="sec-title">Informasi & Kebijakan Layanan</div>
 
-    <section id="faq" class="section">
-      <div class="sec-head">
-        <h2>Pertanyaan Umum (FAQ)</h2>
-      </div>
-      <div class="info-box">
-        <h3>Bagaimana cara menukarkan kode voucher Redfinger?</h3>
-        <p>Buka aplikasi Redfinger Anda, masuk ke menu <strong>Redeem Code / Tukar Kode</strong>, masukkan 12 digit kode yang dikirimkan oleh bot Asthapedia, lalu konfirmasi. Masa aktif perangkat virtual akan langsung bertambah.</p>
-      </div>
-      <div class="info-box">
-        <h3>Bagaimana jika DM Discord saya terkunci saat membeli?</h3>
-        <p>Pastikan pengaturan privasi server Anda mengizinkan pesan langsung (*Allow direct messages from server members*). Jika terlewat, Anda tetap bisa melihat riwayat pesanan atau menghubungi admin dengan menyertakan bukti transaksi.</p>
-      </div>
-    </section>
-
-    <section id="kebijakan" class="section">
-      <div class="sec-head">
-        <h2>Syarat Layanan, Garansi & Identitas Pengelola</h2>
-      </div>
-
-      <div class="info-box">
-        <h3>1. Syarat & Ketentuan Layanan</h3>
+      <details>
+        <summary>Cara Pemesanan & Pembayaran QRIS</summary>
         <ul>
-          <li>Seluruh produk yang dijual di Asthapedia merupakan produk digital (kode voucher, akses langganan, dan layanan OTP sekali pakai).</li>
-          <li>Pembeli wajib memastikan jenis paket, server, dan kebutuhan layanan sudah sesuai sebelum melakukan pembayaran QRIS.</li>
-          <li>Layanan Asthapedia dilarang digunakan untuk aktivitas yang melanggar hukum di wilayah Republik Indonesia.</li>
+          <li>Pilih produk yang diinginkan, lalu klik <strong>Pesan via Discord</strong> untuk masuk ke server resmi Asthapedia.</li>
+          <li>Pilih katalog di bot otomatis dan lakukan pembayaran menggunakan <strong>QRIS</strong> (mendukung DANA, OVO, GoPay, ShopeePay, dan M-Banking).</li>
+          <li>Kode voucher atau detail akun otomatis dikirim ke DM Discord Anda dalam hitungan detik.</li>
         </ul>
-      </div>
+      </details>
 
-      <div class="info-box">
-        <h3>2. Kebijakan Garansi & Pengembalian Dana (Refund)</h3>
+      <details>
+        <summary>Syarat Layanan & Kebijakan Refund</summary>
         <ul>
-          <li><strong>Garansi Kode Voucher:</strong> Apabila kode voucher Redfinger tidak valid atau gagal ditukarkan (bukan karena kesalahan pemilihan server oleh pembeli), kami memberikan penggantian kode baru 100%.</li>
-          <li><strong>Kebijakan Refund:</strong> Karena sifat produk digital yang langsung terkirim setelah pembayaran terkonfirmasi, transaksi yang sudah berhasil diproses tidak dapat dibatalkan, kecuali stok habis atau terjadi gangguan sistem permanen dari pihak kami.</li>
-          <li>Klaim garansi wajib menyertakan bukti pembayaran QRIS dan rekaman layar saat proses penukaran kode.</li>
+          <li>Seluruh produk bersifat digital. Pastikan memilih paket yang sesuai sebelum membayar.</li>
+          <li><strong>Garansi 100%:</strong> Penggantian kode baru jika voucher Redfinger tidak valid (wajib sertakan bukti video saat redeem).</li>
+          <li>Transaksi berhasil tidak dapat dibatalkan kecuali stok kosong atau terjadi kendala sistem permanen.</li>
         </ul>
-      </div>
+      </details>
 
-      <div class="info-box">
-        <h3>3. Kebijakan Privasi</h3>
-        <p>Asthapedia hanya mencatat ID pengguna Discord, ID transaksi, dan waktu pembayaran untuk keperluan verifikasi pesanan serta dukungan garansi. Kami tidak pernah membagikan data pelanggan kepada pihak ketiga mana pun.</p>
-
-        <div class="merchant-grid">
-          <div class="merchant-item">
-            <span>Nama Usaha / Merchant</span>
-            <strong>Asthapedia Digital Store</strong>
-          </div>
-          <div class="merchant-item">
-            <span>WhatsApp Layanan Pelanggan</span>
-            <strong>+62 897-0066-628</strong>
-          </div>
-          <div class="merchant-item">
-            <span>Komunitas & Bot Otomatis</span>
-            <strong>discord.gg/9STUeEFAXa</strong>
-          </div>
-          <div class="merchant-item">
-            <span>Lokasi Operasional</span>
-            <strong>Kota Bogor, Jawa Barat, Indonesia</strong>
-          </div>
-          <div class="merchant-item">
-            <span>Jam Operasional Admin</span>
-            <strong>08.00 – 23.00 WIB (Bot Aktif 24/7)</strong>
-          </div>
-        </div>
-      </div>
+      <details>
+        <summary>Identitas Pengelola & Kontak Resmi</summary>
+        <p>
+          <strong>Merchant:</strong> Asthapedia Digital Store<br>
+          <strong>WhatsApp Admin:</strong> +62 897-0066-628<br>
+          <strong>Server Discord:</strong> discord.gg/9STUeEFAXa<br>
+          <strong>Lokasi Operasional:</strong> Kota Bogor, Jawa Barat, Indonesia<br>
+          <strong>Jam Operasional:</strong> Admin 08.00–23.00 WIB (Bot Otomatis 24/7)
+        </p>
+      </details>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p>© 2026 Asthapedia. Seluruh Hak Cipta Dilindungi Undang-Undang.</p>
+  <!-- Pop-up Modal Detail Produk -->
+  <div class="modal-backdrop" id="productModal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div class="prod-cat" id="mCat">Kategori</div>
+      <h2 id="mTitle" style="font-size:1.4rem;margin:4px 0;">Nama Produk</h2>
+      <div id="mPrice" style="font-size:1.5rem;font-weight:800;color:#38bdf8;margin-bottom:8px;">Rp 0</div>
+      <p id="mDesc" style="font-size:0.88rem;color:#94a3b8;">Deskripsi produk</p>
+      <ul class="modal-list" id="mList"></ul>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Beli Otomatis via Discord</a>
+        <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">Tanya Admin (WhatsApp)</a>
+      </div>
     </div>
+  </div>
+
+  <footer>
+    <div class="container">© 2026 Asthapedia Digital Store. Seluruh Hak Cipta Dilindungi.</div>
   </footer>
+
+  <script>
+    const products = [
+      {
+        cat: "Redfinger Cloud Phone",
+        title: "Paket VIP 7 Hari",
+        price: "Rp 19.000 / 7 hari",
+        desc: "Akses perangkat Android cloud 24 jam nonstop tanpa membebani baterai dan kuota HP utama Anda.",
+        feats: ["12 Digit Kode Redeem Resmi", "Bisa untuk Semua Server (SG / Asia) & Versi Android", "Pengiriman Otomatis via DM Discord", "Garansi Kode Valid 100%"]
+      },
+      {
+        cat: "Redfinger Cloud Phone • Terlaris",
+        title: "Paket VIP 30 Hari",
+        price: "Rp 58.000 / 30 hari",
+        desc: "Pilihan paling hemat untuk penggunaan jangka panjang dengan koneksi stabil sepanjang bulan.",
+        feats: ["12 Digit Kode Redeem Resmi", "Bisa untuk Semua Server & Versi Android", "Hemat Lebih Banyak Dibanding Paket Mingguan", "Garansi Kode Valid 100%"]
+      },
+      {
+        cat: "Aplikasi Premium",
+        title: "Hiburan & Produktivitas",
+        price: "Mulai Rp 10.000 / bulan",
+        desc: "Berbagai pilihan langganan aplikasi populer untuk kebutuhan hiburan, desain, maupun editing video.",
+        feats: ["Spotify, YouTube, Netflix, Canva, CapCut", "Tersedia Tipe Sharing & Private Resmi", "Bergaransi Penuh Selama Masa Aktif", "Proses Aktivasi Cepat"]
+      },
+      {
+        cat: "Nomor Virtual (Nokos)",
+        title: "Layanan Verifikasi OTP",
+        price: "Mulai Rp 2.000 / OTP",
+        desc: "Nomor virtual sekali pakai untuk keperluan pendaftaran dan verifikasi kode OTP berbagai aplikasi.",
+        feats: ["Tersedia Nomor Indonesia & Mancanegara", "Mendukung Berbagai Platform & Aplikasi", "Saldo Otomatis Kembali Jika OTP Gagal Masuk", "Layanan Bot Mandiri 24 Jam"]
+      }
+    ];
+
+    function openModal(idx) {
+      const p = products[idx];
+      document.getElementById("mCat").textContent = p.cat;
+      document.getElementById("mTitle").textContent = p.title;
+      document.getElementById("mPrice").textContent = p.price;
+      document.getElementById("mDesc").textContent = p.desc;
+      document.getElementById("mList").innerHTML = p.feats.map(f => `<li>${f}</li>`).join("");
+      document.getElementById("productModal").classList.add("active");
+    }
+    function closeModal(e) { if (e.target.id === "productModal") closeModalDirect(); }
+    function closeModalDirect() { document.getElementById("productModal").classList.remove("active"); }
+  </script>
 </body>
-</html>
+    </html>
+    
