@@ -1,250 +1,369 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="cloud">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asthapedia — Layanan Digital Instan & Otomatis</title>
+  <title>Asthapedia — Dashboard Layanan Digital Instan & Otomatis</title>
   <meta name="description" content="Asthapedia menyediakan kode redeem resmi Redfinger, aplikasi premium bergaransi, dan nomor virtual OTP Indonesia otomatis 24/7." />
   <style>
-    :root {
-      --bg-dark: #050714;
-      --bg-card: rgba(15, 20, 48, 0.78);
-      --border-glow: rgba(129, 140, 248, 0.3);
-      --sky: #38bdf8;
-      --indigo: #6366f1;
-      --purple: #a855f7;
+    :root, [data-theme="cloud"] {
+      --bg-page: #f0f7ff;
+      --bg-gradient: radial-gradient(circle at 15% 10%, #e0f2fe 0%, transparent 45%), radial-gradient(circle at 85% 20%, #dbeafe 0%, transparent 50%);
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #bae6fd;
+      --border-soft: #e2e8f0;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --accent-glow: rgba(2, 132, 199, 0.25);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --shadow: 0 4px 20px -2px rgba(14, 116, 144, 0.08);
+    }
+
+    [data-theme="space"] {
+      --bg-page: #050714;
+      --bg-gradient: radial-gradient(ellipse at 20% 0%, rgba(56, 189, 248, 0.22) 0%, transparent 48%), radial-gradient(ellipse at 85% 15%, rgba(168, 85, 247, 0.22) 0%, transparent 50%);
+      --bg-sidebar: #0b1026;
+      --bg-card: rgba(15, 22, 52, 0.85);
+      --bg-subtle: rgba(255, 255, 255, 0.04);
+      --border: rgba(56, 189, 248, 0.35);
+      --border-soft: rgba(129, 140, 248, 0.2);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-glow: rgba(56, 189, 248, 0.35);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      background-color: var(--bg-dark);
-      background-image: 
-        radial-gradient(ellipse at 20% 0%, rgba(56, 189, 248, 0.28) 0%, transparent 48%),
-        radial-gradient(ellipse at 85% 15%, rgba(168, 85, 247, 0.28) 0%, transparent 50%),
-        radial-gradient(circle at 50% 60%, rgba(79, 70, 229, 0.14) 0%, transparent 60%);
+      background-color: var(--bg-page);
+      background-image: var(--bg-gradient);
       color: var(--text-main);
-      line-height: 1.5;
+      display: flex;
+      min-height: 100vh;
+      transition: background-color 0.25s, color 0.25s;
     }
     a { text-decoration: none; color: inherit; }
-    .container { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
-
-    /* Navbar */
-    header {
-      position: fixed; top: 14px; left: 0; right: 0; z-index: 60;
-      padding: 0 16px;
-    }
-    .nav-pill {
-      max-width: 980px; margin: 0 auto; height: 58px; padding: 0 18px;
-      background: rgba(10, 14, 36, 0.75); backdrop-filter: blur(14px);
-      border: 1px solid var(--border-glow); border-radius: 18px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .brand { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 9px; color: #fff; }
-    .brand-orb {
-      width: 22px; height: 22px; border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
-      box-shadow: 0 0 14px rgba(129, 140, 248, 0.7);
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 22px; border-radius: 14px; font-weight: 700; font-size: 0.95rem;
-      cursor: pointer; border: none; transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: linear-gradient(90deg, #3b82f6, #6366f1, #9333ea);
-      color: #fff; box-shadow: 0 8px 25px rgba(99, 102, 241, 0.45);
-    }
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.06); color: #f1f5f9;
-      border: 1px solid var(--border-glow); backdrop-filter: blur(8px);
-    }
-    .btn-sm { padding: 8px 14px; font-size: 0.82rem; border-radius: 11px; }
-    .btn-full { width: 100%; }
-
-    /* Full-Screen Welcome Hero */
-    .welcome-screen {
-      min-height: 100vh; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 105px 0 32px; text-align: center;
-    }
-    .hero-center { max-width: 660px; margin: auto; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 600; background: rgba(15, 23, 42, 0.65); color: #e2e8f0;
-      border: 1px solid var(--border-glow); margin-bottom: 20px;
-    }
-    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
-    .welcome-screen h1 { font-size: clamp(2.1rem, 6vw, 3.3rem); font-weight: 800; line-height: 1.18; margin-bottom: 16px; letter-spacing: -0.5px; }
-    .welcome-screen h1 span {
-      background: linear-gradient(90deg, #7dd3fc, #a5b4fc, #e879f9);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .welcome-screen p { color: #cbd5e1; font-size: 0.98rem; margin-bottom: 28px; opacity: 0.9; }
-    .hero-btns { display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto 36px; }
-    @media (min-width: 640px) { .hero-btns { flex-direction: row; max-width: 460px; justify-content: center; } }
-
-    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 560px; margin: 0 auto; width: 100%; }
-    .mini-stat {
-      background: var(--bg-card); border: 1px solid var(--border-glow);
-      border-radius: 16px; padding: 14px 10px; text-align: left; backdrop-filter: blur(10px);
-    }
-    .mini-stat strong { display: block; font-size: 1.05rem; color: #fff; line-height: 1.25; }
-    .mini-stat span { font-size: 0.75rem; color: var(--text-muted); }
-
-    /* Filter Tabs & Katalog */
-    .catalog-sec { padding: 48px 0 24px; }
-    .sec-head { text-align: center; margin-bottom: 22px; }
-    .sec-head h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: 6px; }
-    .sec-head p { font-size: 0.9rem; color: var(--text-muted); }
-
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px; justify-content: flex-start; }
-    @media (min-width: 640px) { .tabs { justify-content: center; } }
-    .tab-btn {
-      padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
-      background: rgba(255,255,255,0.05); color: var(--text-muted);
-      border: 1px solid var(--border-glow); cursor: pointer; white-space: nowrap;
-    }
-    .tab-btn.active { background: linear-gradient(90deg, #0284c7, #6366f1); color: #fff; border-color: transparent; }
-
-    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    @media (min-width: 768px) { .prod-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
-
-    .prod-card {
-      background: linear-gradient(180deg, rgba(20, 26, 62, 0.88), rgba(10, 14, 36, 0.96));
-      border: 1px solid var(--border-glow); border-radius: 18px; padding: 16px;
-      cursor: pointer; transition: transform 0.2s, border-color 0.2s;
+    .sidebar {
+      width: 255px; background: var(--bg-sidebar); border-right: 1px solid var(--border-soft);
       display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px 16px; position: fixed; top: 0; bottom: 0; left: 0; z-index: 100;
+      transition: transform 0.25s ease;
     }
-    .prod-card:hover { transform: translateY(-3px); border-color: #c084fc; }
-    .prod-card.hidden { display: none; }
-    .p-badge { font-size: 0.68rem; font-weight: 700; color: var(--sky); text-transform: uppercase; letter-spacing: 0.5px; }
-    .p-title { font-size: 1rem; font-weight: 700; margin: 5px 0 6px; color: #fff; }
-    .p-price { font-size: 1.05rem; font-weight: 800; color: #d8b4fe; }
-    .p-foot { margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.07); font-size: 0.74rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+    .brand-box { display: flex; align-items: center; gap: 12px; padding: 6px 10px 20px; border-bottom: 1px solid var(--border-soft); margin-bottom: 18px; }
+    .astro-badge {
+      width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: flex; align-items: center; justify-content: center; font-size: 1.35rem; color: #fff;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+    .brand-text span { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; }
+    .brand-text strong { font-size: 1.15rem; font-weight: 800; }
 
-    /* Pop-up Modal */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(2, 4, 14, 0.84); backdrop-filter: blur(8px);
-      z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px;
+    .nav-group { display: flex; flex-direction: column; gap: 4px; }
+    .nav-label { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; padding: 10px 12px 4px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 11px; padding: 10px 14px; border-radius: 10px;
+      font-size: 0.86rem; font-weight: 600; color: var(--text-muted); cursor: pointer; border: 1px solid transparent; transition: all 0.15s;
     }
-    .modal-bg.open { display: flex; }
-    .modal-card {
-      background: #0c1029; border: 1.5px solid #6366f1; border-radius: 22px;
-      max-width: 440px; width: 100%; padding: 24px; position: relative;
-      max-height: 88vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
-    }
-    .m-close {
-      position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
-      border-radius: 50%; background: rgba(255,255,255,0.08); color: #fff; border: none; font-size: 1rem; cursor: pointer;
-    }
-    .price-list { list-style: none; margin: 14px 0 20px; display: flex; flex-direction: column; gap: 8px; }
-    .price-list li {
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(129,140,248,0.2);
-      padding: 10px 12px; border-radius: 12px; font-size: 0.86rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
-    .price-list li strong { color: #38bdf8; white-space: nowrap; }
+    .nav-item:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); border-color: var(--border); }
 
-    /* Accordion Kebijakan */
-    .policy-sec { margin-top: 40px; }
-    details { background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
-    summary { font-weight: 700; font-size: 0.92rem; cursor: pointer; color: #e0e7ff; list-style: none; display: flex; justify-content: space-between; }
-    summary::after { content: "+"; color: var(--sky); font-size: 1.15rem; }
+    .sidebar-foot { padding-top: 14px; border-top: 1px solid var(--border-soft); }
+    .discord-pill {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 11px;
+      border-radius: 11px; background: linear-gradient(90deg, #0284c7, #38bdf8); color: #fff;
+      font-weight: 700; font-size: 0.85rem; box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .main-wrap { flex: 1; margin-left: 255px; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 64px; background: var(--bg-sidebar); border-bottom: 1px solid var(--border-soft);
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .menu-toggle { display: none; background: var(--bg-subtle); border: 1px solid var(--border-soft); color: var(--text-main); width: 36px; height: 36px; border-radius: 9px; font-size: 1.1rem; cursor: pointer; }
+    .breadcrumb { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; }
+    .breadcrumb span { color: var(--accent); }
+    .search-box { display: flex; align-items: center; gap: 8px; background: var(--bg-subtle); border: 1px solid var(--border-soft); padding: 6px 12px; border-radius: 10px; }
+    .search-box input { background: transparent; border: none; outline: none; color: var(--text-main); font-size: 0.84rem; width: 150px; }
+    .theme-btn { background: var(--accent-soft); border: 1px solid var(--border); color: var(--accent); padding: 7px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .content { padding: 24px; max-width: 1120px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .welcome-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .welcome-tag { font-size: 0.72rem; font-weight: 800; color: var(--accent); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 4px; }
+    .welcome-card h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; margin-bottom: 6px; }
+    .welcome-card p { font-size: 0.88rem; color: var(--text-muted); max-width: 580px; }
+    .welcome-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-box { background: var(--bg-subtle); border: 1px solid var(--border-soft); padding: 10px 16px; border-radius: 12px; text-align: right; }
+    .status-box small { display: block; font-size: 0.68rem; color: var(--text-muted); font-weight: 700; }
+    .status-box strong { font-size: 0.95rem; color: #10b981; }
+    .btn-primary { background: linear-gradient(90deg, #0284c7, #38bdf8); color: #fff; padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 0.86rem; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-outline { background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-soft); padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: flex-start; }
+    .stat-card small { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-card strong { display: block; font-size: 1.45rem; font-weight: 800; margin: 6px 0 2px; }
+    .stat-card span { font-size: 0.78rem; color: var(--text-muted); }
+    .stat-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .quick-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: border-color 0.2s, transform 0.15s; }
+    .quick-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .quick-left { display: flex; align-items: center; gap: 12px; }
+    .quick-left span { font-size: 1.2rem; }
+    .quick-left strong { display: block; font-size: 0.85rem; }
+    .quick-left small { font-size: 0.75rem; color: var(--text-muted); }
+
+    .bot-banner { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .bot-info { display: flex; align-items: center; gap: 14px; }
+    .bot-avatar { width: 42px; height: 42px; border-radius: 12px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .bot-info strong { display: block; font-size: 0.92rem; }
+    .bot-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+    .section-card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
+    .sec-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .sec-header h2 { font-size: 1.15rem; font-weight: 800; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { padding: 7px 14px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-soft); cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .prod-card { background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 14px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s; }
+    .prod-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .p-badge { font-size: 0.68rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+    .p-title { font-size: 0.98rem; font-weight: 700; margin: 5px 0; }
+    .p-price { font-size: 1.05rem; font-weight: 800; color: var(--accent); }
+    .p-foot { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border-soft); font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+
+    details { background: var(--bg-subtle); border: 1px solid var(--border-soft); border-radius: 12px; padding: 13px 16px; margin-bottom: 10px; }
+    summary { font-weight: 700; font-size: 0.88rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    summary::after { content: "+"; color: var(--accent); font-weight: 800; }
     details[open] summary::after { content: "−"; }
-    details p, details ul { margin-top: 10px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
-    details ul { padding-left: 18px; }
-    footer { text-align: center; padding: 28px 0; font-size: 0.8rem; color: var(--text-muted); margin-top: 24px; border-top: 1px solid var(--border-glow); }
+    details ul, details p { margin-top: 10px; font-size: 0.84rem; color: var(--text-muted); padding-left: 16px; }
+    details p { padding-left: 0; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(6px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal-card { background: var(--bg-sidebar); border: 1.5px solid var(--accent); border-radius: 18px; max-width: 440px; width: 100%; padding: 24px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .m-close { position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; border-radius: 8px; background: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-soft); cursor: pointer; }
+    .price-list { list-style: none; margin: 14px 0 18px; display: flex; flex-direction: column; gap: 8px; }
+    .price-list li { background: var(--bg-subtle); border: 1px solid var(--border-soft); padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; }
+    .price-list li strong { color: var(--accent); }
+    footer { text-align: center; padding: 18px; font-size: 0.78rem; color: var(--text-muted); border-top: 1px solid var(--border-soft); margin-top: auto; }
+
+    @media (max-width: 860px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrap { margin-left: 0; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .stats-grid, .quick-grid, .prod-grid { grid-template-columns: 1fr; }
+      .search-box input { width: 100px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav-pill">
-      <a href="#" class="brand"><span class="brand-orb"></span> Asthapedia</a>
-      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Discord</a>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="welcome-screen">
-      <div class="hero-center">
-        <div class="status-pill"><span class="dot-green"></span> Sistem Otomatis 24/7</div>
-        <h1>Halo! Selamat Datang <span>CEO Yang Menyamar</span></h1>
-        <p>Asthapedia adalah toko digital yang menyediakan kode redeem resmi Redfinger, aplikasi premium bergaransi, dan nomor virtual OTP Indonesia dengan pengiriman otomatis.</p>
-        <div class="hero-btns">
-          <a href="#katalog" class="btn btn-primary">🛒 Jelajahi Produk</a>
-          <a href="#cara-order" class="btn btn-glass">ℹ️ Cara Order</a>
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="brand-box">
+        <div class="astro-badge">👨‍🚀</div>
+        <div class="brand-text">
+          <span>Asthapedia</span>
+          <strong>Dasbor</strong>
         </div>
       </div>
-      <div class="mini-stats">
-        <div class="mini-stat"><strong>&lt; 1 Menit</strong><span>Pengiriman Instan</span></div>
-        <div class="mini-stat"><strong>QRIS All Payment</strong><span>Semua Bank & Wallet</span></div>
-        <div class="mini-stat"><strong>Garansi 100%</strong><span>Layanan Terpercaya</span></div>
-      </div>
-    </section>
 
-    <section id="katalog" class="catalog-sec">
-      <div class="sec-head">
-        <h2>Katalog Layanan Digital</h2>
-        <p>Pilih kategori atau ketuk produk untuk melihat daftar harga lengkap.</p>
+      <div class="nav-group">
+        <div class="nav-label">Menu Utama</div>
+        <a href="#ringkasan" class="nav-item active" onclick="setActiveNav(this)">🪐 Ringkasan</a>
+        <a href="#katalog" class="nav-item" onclick="filterFromNav('all', this)">🛒 Semua Katalog</a>
+
+        <div class="nav-label">Layanan Digital</div>
+        <a href="#katalog" class="nav-item" onclick="filterFromNav('redfinger', this)">☁️ Redfinger Cloud</a>
+        <a href="#katalog" class="nav-item" onclick="filterFromNav('app', this)">✨ App Premium</a>
+        <a href="#katalog" class="nav-item" onclick="filterFromNav('nokos', this)">📱 Nokos OTP (+62)</a>
+
+        <div class="nav-label">Bantuan & Komunitas</div>
+        <a href="#cara-order" class="nav-item" onclick="setActiveNav(this)">📘 Cara Order & QRIS</a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="nav-item">✈️ Channel Telegram</a>
+        <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="nav-item">💬 Support WhatsApp</a>
       </div>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="filterCat('all', this)">Semua Produk</button>
-        <button class="tab-btn" onclick="filterCat('redfinger', this)">Redfinger</button>
-        <button class="tab-btn" onclick="filterCat('app', this)">App Premium</button>
-        <button class="tab-btn" onclick="filterCat('nokos', this)">Nokos OTP (+62)</button>
+    </div>
+
+    <div class="sidebar-foot">
+      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="discord-pill">
+        🚀 Bot Discord 24/7
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <div class="breadcrumb">DASBOR / <span>RINGKASAN</span></div>
       </div>
-      <div class="prod-grid">
-        <div class="prod-card" data-cat="redfinger" onclick="openItem(0)"><div><div class="p-badge">Redfinger</div><div class="p-title">VIP 7 Hari</div><div class="p-price">Rp 19.000</div></div><div class="p-foot"><span>Ketuk detail</span><span>→</span></div></div>
-        <div class="prod-card" data-cat="redfinger" style="border-color:#818cf8" onclick="openItem(1)"><div><div class="p-badge">Redfinger • Terlaris</div><div class="p-title">VIP 30 Hari</div><div class="p-price">Rp 58.000</div></div><div class="p-foot"><span>Ketuk detail</span><span>→</span></div></div>
-        <div class="prod-card" data-cat="app" onclick="openItem(2)"><div><div class="p-badge">App Premium</div><div class="p-title">Alight Motion & CapCut</div><div class="p-price">Mulai Rp 1.500</div></div><div class="p-foot"><span>Lihat</span><span>→</span></div></div>
-        <div class="prod-card" data-cat="app" onclick="openItem(3)"><div><div class="p-badge">App Premium</div><div class="p-title">Viu & Spotify Premium</div><div class="p-price">Mulai Rp 1.500</div></div><div class="p-foot"><span>Lihat</span><span>→</span></div></div>
-        <div class="prod-card" data-cat="app" onclick="openItem(4)"><div><div class="p-badge">App Premium</div><div class="p-title">Canva Pro Tim & Edu</div><div class="p-price">Mulai Rp 1.500</div></div><div class="p-foot"><span>Lihat</span><span>→</span></div></div>
-        <div class="prod-card" data-cat="nokos" onclick="openItem(5)"><div><div class="p-badge">Nomor Virtual (+62)</div><div class="p-title">Nokos OTP Indonesia</div><div class="p-price">Mulai Rp 4.700</div></div><div class="p-foot"><span>Lihat daftar app</span><span>→</span></div></div>
+
+      <div class="topbar-right">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Cari produk..." onkeyup="searchProduct()" />
+        </div>
+        <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Mode Angkasa</button>
       </div>
-                                                                                                                                                                                                                                                                           </section>
-    <section id="cara-order" class="policy-sec">
-      <details open>
-        <summary>Cara Pemesanan & Pembayaran QRIS</summary>
-        <ul>
-          <li>Ketuk produk lalu tekan <strong>Beli Otomatis via Discord</strong> (discord.gg/e5vvZDkejb).</li>
-          <li>Pilih produk pada panel bot dan bayar memakai <strong>QRIS</strong> (DANA, OVO, GoPay, ShopeePay, M-Banking).</li>
-          <li>Kode voucher, akun, atau nomor virtual OTP terkirim otomatis ke DM Discord dalam hitungan detik.</li>
-        </ul>
-      </details>
-      <details>
-        <summary>Syarat Layanan & Kebijakan Refund</summary>
-        <ul>
-          <li>Seluruh produk bersifat digital. Pastikan memilih layanan yang sesuai sebelum membayar.</li>
-          <li><strong>Garansi 100%:</strong> Penggantian kode/akun baru jika tidak valid (wajib sertakan bukti video saat redeem/login).</li>
-          <li>Saldo Nokos OTP otomatis kembali jika kode OTP gagal masuk dalam batas waktu sesi.</li>
-        </ul>
-      </details>
-      <details>
-        <summary>Identitas Pengelola & Layanan Pelanggan</summary>
-        <p><strong>Merchant:</strong> Asthapedia Digital Store • <strong>WhatsApp:</strong> +62 897-0066-628 • <strong>Discord:</strong> discord.gg/e5vvZDkejb • <strong>Lokasi:</strong> Kota Bogor, Jawa Barat • <strong>Jam Layanan:</strong> Admin 08.00–23.00 WIB (Bot 24/7)</p>
-      </details>
-    </section>
-  </main>
+    </header>
+
+    <main class="content" id="ringkasan">
+      <section class="welcome-card">
+        <div>
+          <div class="welcome-tag">☁️ Stasiun Layanan Digital • Asthapedia</div>
+          <h1>Halo! Selamat Datang CEO Yang Menyamar</h1>
+          <p>Menyediakan kode redeem resmi Redfinger, aplikasi premium bergaransi, dan nomor virtual OTP Indonesia dengan sistem pengiriman otomatis 24/7.</p>
+        </div>
+        <div class="welcome-actions">
+          <div class="status-box">
+            <small>STATUS SERVER BOT</small>
+            <strong>● Online 24/7</strong>
+          </div>
+          <a href="#katalog" class="btn-primary">Jelajahi Produk →</a>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div><small>Kecepatan Pengiriman</small><strong>&lt; 1 Menit</strong><span>Otomatis via DM Discord</span></div>
+          <div class="stat-icon">⚡</div>
+        </div>
+        <div class="stat-card">
+          <div><small>Metode Pembayaran</small><strong>QRIS Instan</strong><span>Semua Bank & E-Wallet</span></div>
+          <div class="stat-icon">💳</div>
+        </div>
+        <div class="stat-card">
+          <div><small>Keamanan Layanan</small><strong>Garansi 100%</strong><span>Kode & akun resmi terpercaya</span></div>
+          <div class="stat-icon">🛡️</div>
+        </div>
+      </section>
+
+      <section class="quick-grid">
+        <div class="quick-card" onclick="openItem(1)">
+          <div class="quick-left"><span>☁️</span><div><strong>Redfinger VIP 30 Hari</strong><small>Paket paling laris • Rp 58.000</small></div></div>
+          <span>→</span>
+        </div>
+        <div class="quick-card" onclick="openItem(5)">
+          <div class="quick-left"><span>🔐</span><div><strong>Nokos OTP (+62)</strong><small>WA, IG, TG • Mulai Rp 4.700</small></div></div>
+          <span>→</span>
+        </div>
+        <a href="#cara-order" class="quick-card">
+          <div class="quick-left"><span>📖</span><div><strong>Panduan & Garansi</strong><small>Cara bayar QRIS & klaim</small></div></div>
+          <span>→</span>
+        </a>
+      </section>
+
+      <section class="bot-banner">
+        <div class="bot-info">
+          <div class="bot-avatar">🛸</div>
+          <div>
+            <strong>Order Otomatis via Discord & Info Stok di Telegram</strong>
+            <p>Cek update stok real-time di Channel Telegram atau langsung transaksi otomatis 24/7 lewat Bot Discord.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-primary">🚀 Bot Discord</a>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-outline" style="border-color:var(--accent);color:var(--accent);">✈️ Channel Telegram</a>
+        </div>
+      </section>
+      <section id="katalog" class="section-card">
+        <div class="sec-header">
+          <div>
+            <h2>Katalog Layanan Digital</h2>
+            <p style="font-size:0.82rem;color:var(--text-muted);">Ketuk kartu produk untuk melihat daftar harga lengkap & tombol order.</p>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="filterCat('all', this)">Semua</button>
+            <button class="tab-btn" onclick="filterCat('redfinger', this)">Redfinger</button>
+            <button class="tab-btn" onclick="filterCat('app', this)">App Premium</button>
+            <button class="tab-btn" onclick="filterCat('nokos', this)">Nokos OTP</button>
+          </div>
+        </div>
+
+        <div class="prod-grid" id="prodGrid">
+          <div class="prod-card" data-cat="redfinger" onclick="openItem(0)">
+            <div><div class="p-badge">Redfinger</div><div class="p-title">VIP 7 Hari</div><div class="p-price">Rp 19.000</div></div>
+            <div class="p-foot"><span>Ketuk rincian</span><span>→</span></div>
+          </div>
+          <div class="prod-card" data-cat="redfinger" style="border-color:var(--accent)" onclick="openItem(1)">
+            <div><div class="p-badge">Redfinger • Terlaris</div><div class="p-title">VIP 30 Hari</div><div class="p-price">Rp 58.000</div></div>
+            <div class="p-foot"><span>Ketuk rincian</span><span>→</span></div>
+          </div>
+          <div class="prod-card" data-cat="app" onclick="openItem(2)">
+            <div><div class="p-badge">App Premium</div><div class="p-title">Alight Motion & CapCut</div><div class="p-price">Mulai Rp 1.500</div></div>
+            <div class="p-foot"><span>Lihat harga</span><span>→</span></div>
+          </div>
+          <div class="prod-card" data-cat="app" onclick="openItem(3)">
+            <div><div class="p-badge">App Premium</div><div class="p-title">Viu & Spotify Premium</div><div class="p-price">Mulai Rp 1.500</div></div>
+            <div class="p-foot"><span>Lihat harga</span><span>→</span></div>
+          </div>
+          <div class="prod-card" data-cat="app" onclick="openItem(4)">
+            <div><div class="p-badge">App Premium</div><div class="p-title">Canva Pro Tim & Edu</div><div class="p-price">Mulai Rp 1.500</div></div>
+            <div class="p-foot"><span>Lihat harga</span><span>→</span></div>
+          </div>
+          <div class="prod-card" data-cat="nokos" onclick="openItem(5)">
+            <div><div class="p-badge">Nomor Virtual (+62)</div><div class="p-title">Nokos OTP Indonesia</div><div class="p-price">Mulai Rp 4.700</div></div>
+            <div class="p-foot"><span>Daftar aplikasi</span><span>→</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cara-order" class="section-card">
+        <div class="sec-header"><h2>Informasi & Panduan Transaksi</h2></div>
+        <details open>
+          <summary>Cara Pemesanan & Pembayaran QRIS</summary>
+          <ul>
+            <li>Ketuk produk lalu tekan <strong>Beli Otomatis via Discord</strong> (discord.gg/e5vvZDkejb).</li>
+            <li>Pilih produk pada panel bot dan bayar memakai <strong>QRIS</strong> (DANA, OVO, GoPay, ShopeePay, M-Banking).</li>
+            <li>Kode voucher, akun, atau nomor virtual OTP terkirim otomatis ke DM Discord dalam hitungan detik.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Syarat Layanan & Kebijakan Refund</summary>
+          <ul>
+            <li>Seluruh produk bersifat digital. Pastikan memilih layanan yang sesuai sebelum membayar.</li>
+            <li><strong>Garansi 100%:</strong> Penggantian kode/akun baru jika tidak valid (wajib sertakan bukti video saat redeem/login).</li>
+            <li>Saldo Nokos OTP otomatis kembali jika kode OTP gagal masuk dalam batas waktu sesi.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Identitas Pengelola & Layanan Pelanggan</summary>
+          <p><strong>Merchant:</strong> Asthapedia Digital Store • <strong>WhatsApp:</strong> +62 897-0066-628 • <strong>Telegram:</strong> t.me/asthapedia • <strong>Discord:</strong> discord.gg/e5vvZDkejb • <strong>Lokasi:</strong> Kota Bogor, Jawa Barat • <strong>Jam Layanan:</strong> Admin 08.00–23.00 WIB (Bot 24/7)</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>© 2026 Asthapedia Digital Store. Seluruh Hak Cipta Dilindungi Undang-Undang.</footer>
+  </div>
 
   <div class="modal-bg" id="itemModal" onclick="if(event.target.id==='itemModal')closeItem()">
     <div class="modal-card">
       <button class="m-close" onclick="closeItem()">✕</button>
       <div class="p-badge" id="mCat">Kategori</div>
-      <h2 id="mTitle" style="font-size:1.35rem;margin:4px 0 6px;">Judul</h2>
-      <p id="mDesc" style="font-size:0.86rem;color:#94a3b8;">Keterangan</p>
+      <h2 id="mTitle" style="font-size:1.3rem;margin:4px 0 6px;">Judul</h2>
+      <p id="mDesc" style="font-size:0.84rem;color:var(--text-muted);">Keterangan</p>
       <ul class="price-list" id="mPrices"></ul>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Beli Otomatis via Discord</a>
-        <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-full">Hubungi Admin (WhatsApp)</a>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="btn-primary" style="justify-content:center;">🚀 Beli Otomatis via Discord</a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn-primary" style="justify-content:center;background:linear-gradient(90deg,#0ea5e9,#2563eb);">✈️ Channel Telegram (@asthapedia)</a>
+        <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-align:center;">💬 Hubungi Admin (WhatsApp)</a>
       </div>
     </div>
   </div>
-
-  <footer><div class="container">© 2026 Asthapedia Digital Store. Seluruh Hak Cipta Dilindungi Undang-Undang.</div></footer>
-
   <script>
     const catalogData = [
       { cat: "Redfinger Cloud Phone", title: "Paket VIP 7 Hari", desc: "Kode redeem resmi 12 digit untuk perangkat virtual Android 24 jam nonstop.", items: [["VIP 7 Hari (All Server SG/Asia)", "Rp 19.000"], ["Pengiriman Otomatis via DM Discord", "Instan"], ["Garansi Kode Valid", "100%"]] },
@@ -254,17 +373,56 @@
       { cat: "Aplikasi Premium • Desain", title: "Canva Pro Tim & Edukasi", desc: "Akses ribuan template dan elemen premium Canva via undangan tim.", items: [["Canva Pro 1 Bulan (Invite Member)", "Rp 1.500"], ["Canva Pro 3 Bulan (Invite Member)", "Rp 2.500"], ["Canva Pro 6 Bulan (Invite Member)", "Rp 3.000"], ["Canva Pro 12 Bulan (Invite Member)", "Rp 6.000"]] },
       { cat: "Nomor Virtual • Nokos Indonesia (+62)", title: "Verifikasi OTP Instan 24/7", desc: "Nomor sekali pakai untuk verifikasi akun. Saldo otomatis kembali jika OTP gagal masuk.", items: [["Instagram (ig)", "Rp 4.700"], ["Facebook (fb)", "Rp 4.700"], ["Kopi Kenangan (bcq)", "Rp 4.700"], ["WhatsApp (wa)", "Rp 5.400"], ["Shopee (ka)", "Rp 5.400"], ["Telegram (tg)", "Rp 6.100"]] }
     ];
+
     function filterCat(cat, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active");
-      document.querySelectorAll(".prod-card").forEach(c => { c.style.display = (cat === "all" || c.dataset.cat === cat) ? "flex" : "none"; });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.querySelectorAll(".prod-card").forEach(c => {
+        c.style.display = (cat === "all" || c.dataset.cat === cat) ? "flex" : "none";
+      });
     }
+
+    function filterFromNav(cat, el) {
+      setActiveNav(el);
+      const tabMap = { all: 0, redfinger: 1, app: 2, nokos: 3 };
+      filterCat(cat, document.querySelectorAll(".tab-btn")[tabMap[cat]]);
+    }
+
+    function setActiveNav(el) {
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("sidebar").classList.remove("open");
+    }
+
+    function searchProduct() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      document.querySelectorAll(".prod-card").forEach(c => {
+        c.style.display = c.innerText.toLowerCase().includes(q) ? "flex" : "none";
+      });
+    }
+
     function openItem(i) {
       const d = catalogData[i];
-      document.getElementById("mCat").textContent = d.cat; document.getElementById("mTitle").textContent = d.title; document.getElementById("mDesc").textContent = d.desc;
+      document.getElementById("mCat").textContent = d.cat;
+      document.getElementById("mTitle").textContent = d.title;
+      document.getElementById("mDesc").textContent = d.desc;
       document.getElementById("mPrices").innerHTML = d.items.map(x => `<li><span>${x[0]}</span><strong>${x[1]}</strong></li>`).join("");
       document.getElementById("itemModal").classList.add("open");
     }
+
     function closeItem() { document.getElementById("itemModal").classList.remove("open"); }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      if (html.getAttribute("data-theme") === "cloud") {
+        html.setAttribute("data-theme", "space");
+        btn.textContent = "☁️ Mode Biru Awan";
+      } else {
+        html.setAttribute("data-theme", "cloud");
+        btn.textContent = "🌙 Mode Angkasa";
+      }
+    }
   </script>
 </body>
 </html>
