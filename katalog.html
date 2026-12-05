@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="cloud">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Katalog Layanan — Asthapedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="katalog">
+  <div class="main-wrap">
+    <main class="content">
+      <div class="page-banner">
+        <div>
+          <h1>🛒 Katalog Layanan Digital</h1>
+          <p>Ketuk kartu layanan untuk melihat daftar paket, garansi, dan checkout otomatis via Discord atau WhatsApp.</p>
+        </div>
+        <a href="kalkulator.html" class="btn-outline">🧮 Hitung Total Order</a>
+      </div>
+
+      <section class="section-card">
+        <div class="catalog-controls">
+          <div class="tabs" id="catTabs">
+            <button class="tab-btn active" onclick="filterCat('all', this)">Semua Layanan</button>
+            <button class="tab-btn" onclick="filterCat('redfinger', this)">☁️ Redfinger</button>
+            <button class="tab-btn" onclick="filterCat('app', this)">✨ App Premium</button>
+            <button class="tab-btn" onclick="filterCat('nokos', this)">📱 Nokos OTP</button>
+          </div>
+
+          <select class="sort-select" id="sortSelect" onchange="renderCatalog()" aria-label="Urutkan Produk">
+            <option value="default">Urutkan: Rekomendasi</option>
+            <option value="price-asc">Harga: Termurah</option>
+            <option value="price-desc">Harga: Tertinggi</option>
+          </select>
+        </div>
+
+        <div class="prod-grid" id="prodGrid"></div>
+      </section>
+    </main>
+
+    <footer>© 2026 Asthapedia Digital Store. Seluruh Hak Cipta Dilindungi Undang-Undang.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

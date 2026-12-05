@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="cloud">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Estimasi Order — Asthapedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="kalkulator">
+  <div class="main-wrap">
+    <main class="content">
+      <div class="page-banner">
+        <div>
+          <h1>🧮 Kalkulator Estimasi & Alur Order</h1>
+          <p>Hitung total belanja dan salin format pesanan sebelum checkout.</p>
+        </div>
+        <a href="katalog.html" class="btn-outline">← Kembali ke Katalog</a>
+      </div>
+
+      <section class="tools-grid">
+        <div class="section-card">
+          <div class="sec-header">
+            <div>
+              <h2>Simulasi Total Pembayaran</h2>
+              <p>Pilih layanan, tentukan jumlah, lalu langsung salin atau kirim ke WhatsApp.</p>
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <div class="input-group">
+              <label for="calcProduct">Pilih Layanan & Varian</label>
+              <select id="calcProduct" class="input-control" onchange="updateCalc()"></select>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="calcQty">Jumlah (Qty)</label>
+                <input type="number" id="calcQty" class="input-control" value="1" min="1" max="100" oninput="updateCalc()" />
+              </div>
+              <div class="input-group">
+                <label for="calcPay">Metode Bayar</label>
+                <select id="calcPay" class="input-control" onchange="updateCalc()">
+                  <option value="QRIS Otomatis (Discord)">QRIS Otomatis (Discord)</option>
+                  <option value="QRIS / Transfer (Admin WA)">QRIS / Transfer (Admin WA)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-summary">
+              <div>
+                <small>Estimasi Total Pembayaran</small>
+                <strong id="calcTotal">Rp 58.000</strong>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-outline" onclick="copyOrderText()">📋 Salin Format</button>
+                <a id="waDirectBtn" href="https://wa.me/628970066628" target="_blank" rel="noopener noreferrer" class="btn-primary">💬 Order via WA</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="sec-header">
+            <div>
+              <h2>⚡ Alur Order Otomatis</h2>
+              <p>3 langkah mudah transaksi instan 24 jam.</p>
+            </div>
+          </div>
+
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Pilih Produk di Panel Bot</strong>
+                <p>Masuk ke server Discord Asthapedia lalu klik tombol produk yang diinginkan.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Scan QRIS Sesuai Nominal</strong>
+                <p>Bayar melalui DANA, GoPay, OVO, ShopeePay, atau Mobile Banking mana saja.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Terima Produk di DM Discord</strong>
+                <p>Sistem otomatis memverifikasi mutasi dan mengirim kode/akun dalam &lt; 15 detik.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Asthapedia Digital Store. Seluruh Hak Cipta Dilindungi Undang-Undang.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
