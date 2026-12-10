@@ -63,6 +63,10 @@ function formatRupiah(num) {
   return "Rp " + num.toLocaleString("id-ID");
 }
 
+function navigateMobile(url) {
+  window.location.assign(url);
+}
+
 function initSharedLayout() {
   const page = document.body.dataset.page || "beranda";
   const params = new URLSearchParams(window.location.search);
@@ -135,7 +139,7 @@ function initSharedLayout() {
         <div class="mini-server-card">
           <div class="mini-server-row">
             <span style="font-weight:700;"><span class="pulse-dot"></span>Layanan Aktif</span>
-            <span style="color:var(--success);font-weight:800;">24/7</span>
+            <span style="color:#10B981;font-weight:800;">24/7</span>
           </div>
           <div style="color:var(--text-muted);font-size:0.71rem;">Order via Discord, Telegram &amp; WA</div>
         </div>
@@ -180,16 +184,16 @@ function initSharedLayout() {
 
   const bottomNavHTML = `
     <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat HP">
-      <a href="index.html" class="mob-nav-btn ${page === 'beranda' ? 'active' : ''}">
+      <a href="index.html" onclick="navigateMobile('index.html'); return false;" class="mob-nav-btn ${page === 'beranda' ? 'active' : ''}">
         <span class="ico">🪐</span><span>Beranda</span>
       </a>
-      <a href="katalog.html" class="mob-nav-btn ${page === 'katalog' ? 'active' : ''}">
+      <a href="katalog.html" onclick="navigateMobile('katalog.html'); return false;" class="mob-nav-btn ${page === 'katalog' ? 'active' : ''}">
         <span class="ico">🛒</span><span>Katalog</span>
       </a>
-      <a href="kalkulator.html" class="mob-nav-btn ${page === 'kalkulator' ? 'active' : ''}">
+      <a href="kalkulator.html" onclick="navigateMobile('kalkulator.html'); return false;" class="mob-nav-btn ${page === 'kalkulator' ? 'active' : ''}">
         <span class="ico">🧮</span><span>Hitung</span>
       </a>
-      <a href="panduan.html" class="mob-nav-btn ${page === 'panduan' ? 'active' : ''}">
+      <a href="panduan.html" onclick="navigateMobile('panduan.html'); return false;" class="mob-nav-btn ${page === 'panduan' ? 'active' : ''}">
         <span class="ico">📘</span><span>Panduan</span>
       </a>
     </nav>
@@ -271,7 +275,7 @@ function renderCatalog() {
       <div class="empty-state">
         <div style="font-size:1.8rem;margin-bottom:8px;">🔍</div>
         <strong>Produk tidak ditemukan</strong>
-        <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 12px;">Coba kata kunci lain atau tampilkan semua layanan.</p>
+        <p style="font-size:0.82rem;color:#E6F0F8;margin:4px 0 12px;">Coba kata kunci lain atau tampilkan semua layanan.</p>
         <button class="btn-outline" onclick="clearSearch(); filterCat('all', document.querySelector('.tab-btn'))">Reset Filter</button>
       </div>
     `;
@@ -322,12 +326,12 @@ function ensureModal() {
         <button class="m-close" onclick="closeItem()" aria-label="Tutup">✕</button>
         <div class="p-badge" id="mCat">KATEGORI</div>
         <h2 id="mTitle" style="font-size:1.32rem;font-weight:800;margin:6px 0;">Nama Produk</h2>
-        <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.5;">
+        <p style="font-size:0.83rem;color:#E6F0F8;line-height:1.5;">
           Pilih salah satu kanal pemesanan resmi di bawah untuk melanjutkan transaksi dengan admin atau bot Asthapedia.
         </p>
 
         <div class="modal-specs">
-          <div class="spec-row"><span>Harga Mulai</span><strong id="mPrice" style="color:var(--accent);">Rp 0</strong></div>
+          <div class="spec-row"><span>Harga Mulai</span><strong id="mPrice">Rp 0</strong></div>
           <div class="spec-row"><span>Status Ketersediaan</span><strong id="mStock">Tersedia</strong></div>
           <div class="spec-row"><span>Total Terjual</span><strong id="mSold">0 Terjual</strong></div>
           <div class="spec-row"><span>Metode Bayar</span><strong>QRIS / E-Wallet / Bank</strong></div>
@@ -445,19 +449,7 @@ function toggleTheme() {
   applyTheme(current === "daylight" ? "night" : "daylight");
 }
 
-/* Scroll Reveal & Parallax Bulan */
 function initScrollAnimations() {
-  const reveals = document.querySelectorAll(".reveal");
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in-view");
-      }
-    });
-  }, { threshold: 0.08 });
-
-  reveals.forEach(el => observer.observe(el));
-
   const moonBox = document.getElementById("moonOrbitBox");
   if (moonBox) {
     window.addEventListener("scroll", () => {

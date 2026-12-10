@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Katalog Layanan — Asthapedia</title>
+  <title>Katalog Layanan — Asthapedia Digital Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,38 +12,37 @@
 <body data-page="katalog">
   <div class="main-wrap">
     <main class="content">
-      <div class="page-banner reveal">
+      <section class="page-banner">
         <div>
-          <h1>🛒 Katalog Aplikasi &amp; Layanan Digital</h1>
-          <p>Pilih kategori atau produk di bawah, lalu lanjutkan pemesanan langsung melalui Discord, Telegram, atau WhatsApp.</p>
+          <h1>Katalog Layanan Lengkap</h1>
+          <p>Pilih aplikasi premium, streaming, utility, atau education sesuai kebutuhan Anda.</p>
         </div>
-        <a href="kalkulator.html" class="btn-outline">🧮 Hitung Total Order</a>
-      </div>
+        <a href="kalkulator.html" class="btn-primary">🧮 Hitung Estimasi Order</a>
+      </section>
 
-      <section class="section-card reveal">
+      <section class="section-card">
         <div class="catalog-controls">
-          <div class="tabs" id="catTabs">
-            <button class="tab-btn active" data-cat="all" onclick="filterCat('all', this)">Semua (51)</button>
-            <button class="tab-btn" data-cat="PRODUCTIVITY" onclick="filterCat('PRODUCTIVITY', this)">Productivity (21)</button>
-            <button class="tab-btn" data-cat="STREAMING" onclick="filterCat('STREAMING', this)">Streaming (13)</button>
-            <button class="tab-btn" data-cat="UTILITY" onclick="filterCat('UTILITY', this)">Utility (9)</button>
-            <button class="tab-btn" data-cat="EDUCATION" onclick="filterCat('EDUCATION', this)">Education (4)</button>
-            <button class="tab-btn" data-cat="MUSIC" onclick="filterCat('MUSIC', this)">Music (3)</button>
-            <button class="tab-btn" data-cat="DOMAIN" onclick="filterCat('DOMAIN', this)">Domain (1)</button>
+          <div class="tabs" id="categoryTabs">
+            <button type="button" class="tab-btn active" data-cat="all" onclick="filterCat('all', this)">Semua (51)</button>
+            <button type="button" class="tab-btn" data-cat="PRODUCTIVITY" onclick="filterCat('PRODUCTIVITY', this)">Productivity</button>
+            <button type="button" class="tab-btn" data-cat="STREAMING" onclick="filterCat('STREAMING', this)">Streaming</button>
+            <button type="button" class="tab-btn" data-cat="UTILITY" onclick="filterCat('UTILITY', this)">Utility &amp; VPN</button>
+            <button type="button" class="tab-btn" data-cat="EDUCATION" onclick="filterCat('EDUCATION', this)">Education</button>
+            <button type="button" class="tab-btn" data-cat="MUSIC" onclick="filterCat('MUSIC', this)">Music</button>
+            <button type="button" class="tab-btn" data-cat="DOMAIN" onclick="filterCat('DOMAIN', this)">Domain</button>
           </div>
 
           <div class="filter-selects">
-            <select class="sort-select" id="stockSelect" onchange="renderCatalog()" aria-label="Filter Stok">
-              <option value="all">Status: Semua</option>
-              <option value="available">Tersedia Sekarang</option>
+            <select id="stockSelect" class="sort-select" onchange="renderCatalog()" aria-label="Filter Stok">
+              <option value="all">Semua Stok</option>
+              <option value="available">Tersedia Saja</option>
               <option value="soldout">Stok Habis</option>
             </select>
-
-            <select class="sort-select" id="sortSelect" onchange="renderCatalog()" aria-label="Urutkan Produk">
-              <option value="default">Urutan: Rekomendasi</option>
-              <option value="price-asc">Harga: Termurah</option>
-              <option value="price-desc">Harga: Tertinggi</option>
+            <select id="sortSelect" class="sort-select" onchange="renderCatalog()" aria-label="Urutkan Produk">
+              <option value="default">Urutan Default</option>
               <option value="sold-desc">Terlaris</option>
+              <option value="price-asc">Harga Terendah</option>
+              <option value="price-desc">Harga Tertinggi</option>
             </select>
           </div>
         </div>
