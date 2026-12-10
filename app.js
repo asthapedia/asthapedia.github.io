@@ -1,112 +1,61 @@
 const catalogData = [
-  {
-    id: 0,
-    catKey: "redfinger",
-    cat: "Redfinger Cloud Phone",
-    title: "VIP 7 Hari",
-    sub: "Kode redeem resmi 12 digit untuk cloud phone Android aktif 24 jam nonstop.",
-    priceDisplay: "Rp 19.000",
-    basePrice: 19000,
-    stock: "Stok Tersedia",
-    featured: false,
-    desc: "Kode redeem resmi 12 digit untuk perangkat virtual Android 24 jam nonstop tanpa membebani baterai & kuota HP.",
-    variants: [
-      { name: "VIP 7 Hari (All Server SG/Asia)", price: 19000, label: "Rp 19.000" },
-      { name: "Pengiriman Otomatis via DM Discord", price: 0, label: "Instan" },
-      { name: "Garansi Kode Resmi Valid", price: 0, label: "100%" }
-    ]
-  },
-  {
-    id: 1,
-    catKey: "redfinger",
-    cat: "Redfinger • Terlaris",
-    title: "VIP 30 Hari",
-    sub: "Paket langganan bulanan paling hemat dan stabil untuk AFK game 24/7.",
-    priceDisplay: "Rp 58.000",
-    basePrice: 58000,
-    stock: "Terlaris",
-    featured: true,
-    desc: "Pilihan paling hemat untuk pemakaian cloud phone bulanan yang stabil dengan pengiriman kode detik itu juga.",
-    variants: [
-      { name: "VIP 30 Hari (All Server SG/Asia)", price: 58000, label: "Rp 58.000" },
-      { name: "Pengiriman Otomatis via DM Discord", price: 0, label: "Instan" },
-      { name: "Garansi Kode Resmi Valid", price: 0, label: "100%" }
-    ]
-  },
-  {
-    id: 2,
-    catKey: "app",
-    cat: "App Premium • Editing",
-    title: "Alight Motion & CapCut",
-    sub: "Buka semua efek pro & ekspor resolusi tinggi tanpa watermark.",
-    priceDisplay: "Mulai Rp 1.500",
-    basePrice: 1500,
-    stock: "Ready",
-    featured: false,
-    desc: "Akses fitur editing pro tanpa watermark dengan proses aktivasi cepat dan bergaransi penuh.",
-    variants: [
-      { name: "Alight Motion 1 Tahun (Private)", price: 1500, label: "Rp 1.500" },
-      { name: "CapCut Pro 7 Hari (Shared)", price: 2000, label: "Rp 2.000" }
-    ]
-  },
-  {
-    id: 3,
-    catKey: "app",
-    cat: "App Premium • Hiburan",
-    title: "Viu & Spotify Premium",
-    sub: "Nonton drama Asia & dengar musik bebas iklan dengan audio jernih.",
-    priceDisplay: "Mulai Rp 1.500",
-    basePrice: 1500,
-    stock: "Ready",
-    featured: false,
-    desc: "Streaming film dan musik bebas iklan dengan garansi penuh selama masa aktif berlangganan.",
-    variants: [
-      { name: "Viu Premium 3 Bulan (Private)", price: 1500, label: "Rp 1.500" },
-      { name: "Viu Premium 1 Tahun (Private)", price: 2000, label: "Rp 2.000" },
-      { name: "Spotify Individual 1 Bulan", price: 18000, label: "Rp 18.000" }
-    ]
-  },
-  {
-    id: 4,
-    catKey: "app",
-    cat: "App Premium • Desain",
-    title: "Canva Pro Tim & Edu",
-    sub: "Akses jutaan aset grafis, font, dan background remover via invite tim.",
-    priceDisplay: "Mulai Rp 1.500",
-    basePrice: 1500,
-    stock: "Ready",
-    featured: false,
-    desc: "Akses ribuan template dan elemen premium Canva langsung ke akun pribadi kamu via undangan tim.",
-    variants: [
-      { name: "Canva Pro 1 Bulan (Invite)", price: 1500, label: "Rp 1.500" },
-      { name: "Canva Pro 3 Bulan (Invite)", price: 2500, label: "Rp 2.500" },
-      { name: "Canva Pro 6 Bulan (Invite)", price: 3000, label: "Rp 3.000" },
-      { name: "Canva Pro 12 Bulan (Invite)", price: 6000, label: "Rp 6.000" }
-    ]
-  },
-  {
-    id: 5,
-    catKey: "nokos",
-    cat: "Nomor Virtual (+62)",
-    title: "Nokos OTP Indonesia",
-    sub: "Nomor sekali pakai untuk verifikasi WA, IG, FB, Shopee, dan Telegram.",
-    priceDisplay: "Mulai Rp 4.700",
-    basePrice: 4700,
-    stock: "Auto OTP",
-    featured: false,
-    desc: "Nomor virtual Indonesia (+62) sekali pakai untuk verifikasi akun. Saldo otomatis kembali jika OTP gagal masuk.",
-    variants: [
-      { name: "Instagram (ig)", price: 4700, label: "Rp 4.700" },
-      { name: "Facebook (fb)", price: 4700, label: "Rp 4.700" },
-      { name: "Kopi Kenangan (bcq)", price: 4700, label: "Rp 4.700" },
-      { name: "WhatsApp (wa)", price: 5400, label: "Rp 5.400" },
-      { name: "Shopee (ka)", price: 5400, label: "Rp 5.400" },
-      { name: "Telegram (tg)", price: 6100, label: "Rp 6.100" }
-    ]
-  }
+  { id: 1, cat: "PRODUCTIVITY", title: "Muse AI", price: 10000, oldPrice: null, discount: null, sold: 34, stock: "Stok 6", available: true, featured: false },
+  { id: 2, cat: "PRODUCTIVITY", title: "CapCut Pro", price: 24000, oldPrice: 35000, discount: "-31%", sold: 2421, stock: "Sisa 1", available: true, featured: true },
+  { id: 3, cat: "PRODUCTIVITY", title: "ChatGPT Premium", price: 160000, oldPrice: 350000, discount: "-54%", sold: 2616, stock: "Sisa 2", available: true, featured: true },
+  { id: 4, cat: "MUSIC", title: "Spotify Premium", price: 50000, oldPrice: 75000, discount: "-33%", sold: 384, stock: "Sisa 3", available: true, featured: true },
+  { id: 5, cat: "PRODUCTIVITY", title: "Canva Premium", price: 5000, oldPrice: 10000, discount: "-50%", sold: 1583, stock: "Stok 27", available: true, featured: true },
+  { id: 6, cat: "PRODUCTIVITY", title: "Getcontact Premium", price: 7000, oldPrice: 21000, discount: "-67%", sold: 299, stock: "Sisa 5", available: true, featured: true },
+  { id: 7, cat: "STREAMING", title: "Prime Video", price: 12000, oldPrice: 20000, discount: "-40%", sold: 108, stock: "Stok 24", available: true, featured: false },
+  { id: 8, cat: "UTILITY", title: "I Love PDF", price: 7000, oldPrice: 20000, discount: "-65%", sold: 38, stock: "Stok 26", available: true, featured: false },
+  { id: 9, cat: "EDUCATION", title: "Microsoft Office 365", price: 30000, oldPrice: 100000, discount: "-70%", sold: 235, stock: "Stok 231", available: true, featured: true },
+  { id: 10, cat: "UTILITY", title: "Windows 10 / 11 Pro", price: 25000, oldPrice: 50000, discount: "-50%", sold: 32, stock: "Sisa 1", available: true, featured: false },
+  { id: 11, cat: "EDUCATION", title: "Microsoft Project", price: 50000, oldPrice: 120000, discount: "-58%", sold: 4, stock: "Stok 80", available: true, featured: false },
+  { id: 12, cat: "EDUCATION", title: "Microsoft Visio", price: 50000, oldPrice: 120000, discount: "-58%", sold: 2, stock: "Stok 80", available: true, featured: false },
+  { id: 13, cat: "PRODUCTIVITY", title: "Figma Pro", price: 100000, oldPrice: 200000, discount: "-50%", sold: 0, stock: "Sisa 5", available: true, featured: false },
+  { id: 14, cat: "STREAMING", title: "Bstation", price: 12000, oldPrice: 15000, discount: "-20%", sold: 98, stock: "Stok 12", available: true, featured: false },
+  { id: 15, cat: "PRODUCTIVITY", title: "Scribd", price: 6000, oldPrice: 10000, discount: "-40%", sold: 80, stock: "Stok 18", available: true, featured: false },
+  { id: 16, cat: "UTILITY", title: "HMA VPN", price: 6000, oldPrice: 15000, discount: "-60%", sold: 172, stock: "Stok 53", available: true, featured: false },
+  { id: 17, cat: "UTILITY", title: "Express VPN", price: 3500, oldPrice: 15000, discount: "-77%", sold: 169, stock: "Stok 64", available: true, featured: false },
+  { id: 18, cat: "PRODUCTIVITY", title: "Wink Premium", price: 4000, oldPrice: 8000, discount: "-50%", sold: 93, stock: "Stok 51", available: true, featured: false },
+  { id: 19, cat: "PRODUCTIVITY", title: "Remini Premium", price: 3500, oldPrice: null, discount: null, sold: 11, stock: "Stok 32", available: true, featured: false },
+  { id: 20, cat: "STREAMING", title: "Youku Premium", price: 8000, oldPrice: 10000, discount: "-20%", sold: 15, stock: "Stok 16", available: true, featured: false },
+  { id: 21, cat: "PRODUCTIVITY", title: "Gemini Pro + GDrive 2TB", price: 15000, oldPrice: null, discount: null, sold: 24, stock: "Habis", available: false, featured: false },
+  { id: 22, cat: "STREAMING", title: "Netflix", price: 25000, oldPrice: 50000, discount: "-50%", sold: 412, stock: "Habis", available: false, featured: false },
+  { id: 23, cat: "PRODUCTIVITY", title: "Claude Pro", price: 160000, oldPrice: 250000, discount: "-36%", sold: 45, stock: "Habis", available: false, featured: false },
+  { id: 24, cat: "STREAMING", title: "Disney+ Hotstar", price: 15000, oldPrice: 30000, discount: "-50%", sold: 199, stock: "Habis", available: false, featured: false },
+  { id: 25, cat: "MUSIC", title: "YouTube Premium", price: 4500, oldPrice: 10000, discount: "-55%", sold: 739, stock: "Habis", available: false, featured: false },
+  { id: 26, cat: "MUSIC", title: "Apple Music", price: 2500, oldPrice: 10000, discount: "-75%", sold: 127, stock: "Habis", available: false, featured: false },
+  { id: 27, cat: "STREAMING", title: "Vidio Platinum", price: 15000, oldPrice: null, discount: null, sold: 414, stock: "Habis", available: false, featured: false },
+  { id: 28, cat: "STREAMING", title: "Viu Premium", price: 3000, oldPrice: null, discount: null, sold: 184, stock: "Habis", available: false, featured: false },
+  { id: 29, cat: "PRODUCTIVITY", title: "Alight Motion", price: 2000, oldPrice: 5000, discount: "-60%", sold: 69, stock: "Habis", available: false, featured: false },
+  { id: 30, cat: "PRODUCTIVITY", title: "Zoom Premium", price: 4000, oldPrice: 10000, discount: "-60%", sold: 177, stock: "Habis", available: false, featured: false },
+  { id: 31, cat: "UTILITY", title: "Surfshark VPN", price: 25000, oldPrice: 35000, discount: "-29%", sold: 1, stock: "Habis", available: false, featured: false },
+  { id: 32, cat: "PRODUCTIVITY", title: "PicsArt Pro", price: 3500, oldPrice: 5000, discount: "-30%", sold: 18, stock: "Habis", available: false, featured: false },
+  { id: 33, cat: "PRODUCTIVITY", title: "Meitu Premium", price: 4000, oldPrice: null, discount: null, sold: 128, stock: "Habis", available: false, featured: false },
+  { id: 34, cat: "UTILITY", title: "TradingView Premium", price: 15000, oldPrice: null, discount: null, sold: 14, stock: "Habis", available: false, featured: false },
+  { id: 35, cat: "STREAMING", title: "WeTV VIP", price: 10000, oldPrice: 12000, discount: "-17%", sold: 2, stock: "Habis", available: false, featured: false },
+  { id: 36, cat: "PRODUCTIVITY", title: "Leonardo AI", price: 18000, oldPrice: 25000, discount: "-28%", sold: 19, stock: "Habis", available: false, featured: false },
+  { id: 37, cat: "STREAMING", title: "Crunchyroll", price: 8000, oldPrice: 15000, discount: "-47%", sold: 36, stock: "Habis", available: false, featured: false },
+  { id: 38, cat: "STREAMING", title: "Loklok", price: 15000, oldPrice: 25000, discount: "-40%", sold: 6, stock: "Habis", available: false, featured: false },
+  { id: 39, cat: "UTILITY", title: "VCC Trial Aplikasi", price: 5000, oldPrice: null, discount: null, sold: 9, stock: "Habis", available: false, featured: false },
+  { id: 40, cat: "PRODUCTIVITY", title: "Grok AI", price: 5000, oldPrice: 7000, discount: "-29%", sold: 104, stock: "Habis", available: false, featured: false },
+  { id: 41, cat: "PRODUCTIVITY", title: "Kiro AI", price: 17000, oldPrice: 30000, discount: "-43%", sold: 34, stock: "Habis", available: false, featured: false },
+  { id: 42, cat: "PRODUCTIVITY", title: "Devin AI Windsurf", price: 7000, oldPrice: 10000, discount: "-30%", sold: 89, stock: "Habis", available: false, featured: false },
+  { id: 43, cat: "STREAMING", title: "HBO MAX", price: 7000, oldPrice: 15000, discount: "-53%", sold: 11, stock: "Habis", available: false, featured: false },
+  { id: 44, cat: "STREAMING", title: "iQiyi", price: 8000, oldPrice: 10000, discount: "-20%", sold: 0, stock: "Habis", available: false, featured: false },
+  { id: 45, cat: "STREAMING", title: "Drakor ID", price: 8000, oldPrice: 15000, discount: "-47%", sold: 0, stock: "Habis", available: false, featured: false },
+  { id: 46, cat: "PRODUCTIVITY", title: "CamScanner", price: 1000, oldPrice: 10000, discount: "-90%", sold: 1, stock: "Habis", available: false, featured: false },
+  { id: 47, cat: "DOMAIN", title: "Domain Murah", price: 25000, oldPrice: 100000, discount: "-75%", sold: 15, stock: "Habis", available: false, featured: false },
+  { id: 48, cat: "UTILITY", title: "Upcloud", price: 15000, oldPrice: 50000, discount: "-70%", sold: 2, stock: "Habis", available: false, featured: false },
+  { id: 49, cat: "PRODUCTIVITY", title: "Adobe Creative Cloud", price: 30000, oldPrice: 50000, discount: "-40%", sold: 4, stock: "Habis", available: false, featured: false },
+  { id: 50, cat: "UTILITY", title: "GitHub Copilot", price: 40000, oldPrice: 50000, discount: "-20%", sold: 5, stock: "Habis", available: false, featured: false },
+  { id: 51, cat: "EDUCATION", title: "GitHub Student", price: 35000, oldPrice: 50000, discount: "-30%", sold: 7, stock: "Habis", available: false, featured: false }
 ];
 
 const WA_NUMBER = "628970066628";
+const TG_USER = "asthapedia";
+const DISCORD_URL = "https://discord.gg/PqAvPRPmcv";
+
 let currentCategory = "all";
 let searchQuery = "";
 
@@ -128,7 +77,7 @@ function initSharedLayout() {
             <div class="astro-badge">👨‍🚀</div>
             <div class="brand-text">
               <span>Asthapedia</span>
-              <strong>Dasbor v2.0</strong>
+              <strong>Digital Store</strong>
             </div>
           </div>
           <button class="close-sidebar-btn" onclick="closeSidebar()" aria-label="Tutup Menu">✕</button>
@@ -148,28 +97,36 @@ function initSharedLayout() {
           </a>
 
           <div class="nav-label">Kategori Layanan</div>
-          <a href="katalog.html?cat=redfinger" class="nav-item ${page === 'katalog' && catParam === 'redfinger' ? 'active' : ''}">
-            <span class="nav-item-left">☁️ Redfinger Cloud</span>
-            <span class="nav-pill">2</span>
+          <a href="katalog.html?cat=PRODUCTIVITY" class="nav-item ${page === 'katalog' && catParam === 'PRODUCTIVITY' ? 'active' : ''}">
+            <span class="nav-item-left">💼 Productivity</span>
+            <span class="nav-pill">21</span>
           </a>
-          <a href="katalog.html?cat=app" class="nav-item ${page === 'katalog' && catParam === 'app' ? 'active' : ''}">
-            <span class="nav-item-left">✨ App Premium</span>
+          <a href="katalog.html?cat=STREAMING" class="nav-item ${page === 'katalog' && catParam === 'STREAMING' ? 'active' : ''}">
+            <span class="nav-item-left">🎬 Streaming</span>
+            <span class="nav-pill">13</span>
+          </a>
+          <a href="katalog.html?cat=UTILITY" class="nav-item ${page === 'katalog' && catParam === 'UTILITY' ? 'active' : ''}">
+            <span class="nav-item-left">🛠️ Utility &amp; VPN</span>
+            <span class="nav-pill">9</span>
+          </a>
+          <a href="katalog.html?cat=EDUCATION" class="nav-item ${page === 'katalog' && catParam === 'EDUCATION' ? 'active' : ''}">
+            <span class="nav-item-left">🎓 Education</span>
+            <span class="nav-pill">4</span>
+          </a>
+          <a href="katalog.html?cat=MUSIC" class="nav-item ${page === 'katalog' && catParam === 'MUSIC' ? 'active' : ''}">
+            <span class="nav-item-left">🎧 Music</span>
             <span class="nav-pill">3</span>
           </a>
-          <a href="katalog.html?cat=nokos" class="nav-item ${page === 'katalog' && catParam === 'nokos' ? 'active' : ''}">
-            <span class="nav-item-left">📱 Nokos OTP (+62)</span>
-            <span class="nav-pill">6+ App</span>
-          </a>
 
-          <div class="nav-label">Bantuan & Komunitas</div>
+          <div class="nav-label">Bantuan &amp; Kanal Order</div>
           <a href="panduan.html" class="nav-item ${page === 'panduan' ? 'active' : ''}">
-            <span class="nav-item-left">📘 Panduan & QRIS</span>
+            <span class="nav-item-left">📘 Panduan &amp; Garansi</span>
           </a>
-          <a href="https://t.me/asthapedia" target="_blank" rel="noopener noreferrer" class="nav-item">
-            <span class="nav-item-left">✈️ Channel Telegram</span>
+          <a href="https://t.me/${TG_USER}" target="_blank" rel="noopener noreferrer" class="nav-item">
+            <span class="nav-item-left">✈️ Telegram</span>
           </a>
           <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer" class="nav-item">
-            <span class="nav-item-left">💬 Support WhatsApp</span>
+            <span class="nav-item-left">💬 WhatsApp</span>
           </a>
         </div>
       </div>
@@ -177,13 +134,13 @@ function initSharedLayout() {
       <div class="sidebar-foot">
         <div class="mini-server-card">
           <div class="mini-server-row">
-            <span style="font-weight:700;"><span class="pulse-dot"></span>Auto-Bot Discord</span>
-            <span style="color:var(--success);font-weight:800;">99.9%</span>
+            <span style="font-weight:700;"><span class="pulse-dot"></span>Layanan Aktif</span>
+            <span style="color:var(--success);font-weight:800;">24/7</span>
           </div>
-          <div style="color:var(--text-muted);font-size:0.71rem;">QRIS Otomatis • Kirim ke DM</div>
+          <div style="color:var(--text-muted);font-size:0.71rem;">Order via Discord, Telegram &amp; WA</div>
         </div>
-        <a href="https://discord.gg/PqAvPRPmcv" target="_blank" rel="noopener noreferrer" class="discord-pill">
-          🚀 Masuk Bot Discord 24/7
+        <a href="${DISCORD_URL}" target="_blank" rel="noopener noreferrer" class="discord-pill">
+          Gabung Server Discord
         </a>
       </div>
     </aside>
@@ -206,18 +163,18 @@ function initSharedLayout() {
       <div class="topbar-right">
         <div class="search-box">
           <span>🔍</span>
-          <input type="text" id="searchInput" placeholder="Cari Redfinger, Canva, WA..." oninput="handleSearchInput()" onkeydown="handleSearchKey(event)" />
+          <input type="text" id="searchInput" placeholder="Cari Spotify, CapCut, Canva..." oninput="handleSearchInput()" onkeydown="handleSearchKey(event)" />
           <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
         </div>
         <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">
-          <span id="themeIcon">🌙</span> <span class="btn-label" id="themeLabel">Mode Angkasa</span>
+          <span id="themeIcon">🌙</span> <span class="btn-label" id="themeLabel">Mode Malam</span>
         </button>
       </div>
     </header>
 
     <div class="live-ticker">
-      <span class="ticker-badge">● LIVE FEED</span>
-      <div class="ticker-text" id="tickerText">⚡ Transaksi sukses: Redfinger VIP 30 Hari terkirim otomatis via DM Discord (baru saja)</div>
+      <span class="ticker-badge">● INFO STOK</span>
+      <div class="ticker-text" id="tickerText">✨ Canva Premium, CapCut Pro, Spotify &amp; Microsoft Office 365 siap dipesan hari ini</div>
     </div>
   `;
 
@@ -245,27 +202,74 @@ function initSharedLayout() {
   document.body.insertAdjacentHTML("beforeend", bottomNavHTML);
 }
 
+function createProductCardHTML(item) {
+  return `
+    <div class="prod-card ${item.available ? '' : 'soldout'}" onclick="openItem(${item.id})">
+      <div>
+        <div class="p-top">
+          <span class="p-badge">${item.cat}</span>
+          <span class="stock-tag ${item.available ? '' : 'out'}">● ${item.stock}</span>
+        </div>
+        <div class="p-title-row">
+          <div class="p-title">${item.title}</div>
+          ${item.discount ? `<span class="disc-pill">${item.discount}</span>` : ''}
+        </div>
+        <div class="p-meta">
+          <span class="stars">★★★★★</span>
+          <span>• ${item.sold.toLocaleString("id-ID")} Terjual</span>
+        </div>
+      </div>
+      <div>
+        <div class="p-price-block">
+          ${item.oldPrice ? `<span class="p-old-price">${formatRupiah(item.oldPrice)}</span>` : ''}
+          <div class="p-price-row">
+            <div class="p-price">Mulai ${formatRupiah(item.price)}</div>
+          </div>
+        </div>
+        <div class="p-foot">
+          <span>${item.available ? 'Pilih kanal order' : 'Lihat detail produk'}</span>
+          <span>→</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderFeaturedHome() {
+  const featuredGrid = document.getElementById("featuredGrid");
+  if (!featuredGrid) return;
+  const featuredItems = catalogData.filter(item => item.featured).slice(0, 6);
+  featuredGrid.innerHTML = featuredItems.map(createProductCardHTML).join("");
+}
+
 function renderCatalog() {
   const grid = document.getElementById("prodGrid");
   if (!grid) return;
 
   const sortSelect = document.getElementById("sortSelect");
+  const stockSelect = document.getElementById("stockSelect");
   const sortMode = sortSelect ? sortSelect.value : "default";
+  const stockMode = stockSelect ? stockSelect.value : "all";
 
   let filtered = catalogData.filter(item => {
-    const matchCat = currentCategory === "all" || item.catKey === currentCategory;
-    const searchable = (item.title + " " + item.cat + " " + item.sub + " " + item.variants.map(v => v.name).join(" ")).toLowerCase();
+    const matchCat = currentCategory === "all" || item.cat === currentCategory;
+    const matchStock =
+      stockMode === "all" ||
+      (stockMode === "available" && item.available) ||
+      (stockMode === "soldout" && !item.available);
+    const searchable = (item.title + " " + item.cat).toLowerCase();
     const matchSearch = searchable.includes(searchQuery.toLowerCase());
-    return matchCat && matchSearch;
+    return matchCat && matchStock && matchSearch;
   });
 
-  if (sortMode === "price-asc") filtered.sort((a, b) => a.basePrice - b.basePrice);
-  if (sortMode === "price-desc") filtered.sort((a, b) => b.basePrice - a.basePrice);
+  if (sortMode === "price-asc") filtered.sort((a, b) => a.price - b.price);
+  if (sortMode === "price-desc") filtered.sort((a, b) => b.price - a.price);
+  if (sortMode === "sold-desc") filtered.sort((a, b) => b.sold - a.sold);
 
   if (filtered.length === 0) {
     grid.innerHTML = `
       <div class="empty-state">
-        <div style="font-size:2rem;margin-bottom:8px;">🛸</div>
+        <div style="font-size:1.8rem;margin-bottom:8px;">🔍</div>
         <strong>Produk tidak ditemukan</strong>
         <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 12px;">Coba kata kunci lain atau tampilkan semua layanan.</p>
         <button class="btn-outline" onclick="clearSearch(); filterCat('all', document.querySelector('.tab-btn'))">Reset Filter</button>
@@ -274,28 +278,7 @@ function renderCatalog() {
     return;
   }
 
-  grid.innerHTML = filtered.map(item => `
-    <div class="prod-card ${item.featured ? 'featured' : ''}" onclick="openItem(${item.id})">
-      <div>
-        <div class="p-top">
-          <span class="p-badge">${item.cat}</span>
-          <span class="stock-tag">● ${item.stock}</span>
-        </div>
-        <div class="p-title">${item.title}</div>
-        <div class="p-sub">${item.sub}</div>
-      </div>
-      <div>
-        <div class="p-price-row">
-          <div class="p-price">${item.priceDisplay}</div>
-          <div class="p-variants">${item.variants.filter(v => v.price > 0).length} Paket</div>
-        </div>
-        <div class="p-foot">
-          <span>Lihat rincian & harga</span>
-          <span>→</span>
-        </div>
-      </div>
-    </div>
-  `).join("");
+  grid.innerHTML = filtered.map(createProductCardHTML).join("");
 }
 
 function filterCat(cat, btn) {
@@ -337,17 +320,25 @@ function ensureModal() {
     <div class="modal-bg" id="itemModal" onclick="if(event.target.id==='itemModal')closeItem()">
       <div class="modal-card">
         <button class="m-close" onclick="closeItem()" aria-label="Tutup">✕</button>
-        <div class="p-badge" id="mCat">Kategori</div>
-        <h2 id="mTitle" style="font-size:1.3rem;font-weight:800;margin:6px 0;">Judul</h2>
-        <p id="mDesc" style="font-size:0.84rem;color:var(--text-muted);line-height:1.5;">Keterangan</p>
-        <div style="font-size:0.74rem;font-weight:700;color:var(--text-muted);margin-top:14px;">Pilih / Ketuk Varian Paket:</div>
-        <ul class="price-list" id="mPrices"></ul>
+        <div class="p-badge" id="mCat">KATEGORI</div>
+        <h2 id="mTitle" style="font-size:1.32rem;font-weight:800;margin:6px 0;">Nama Produk</h2>
+        <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.5;">
+          Pilih salah satu kanal pemesanan resmi di bawah untuk melanjutkan transaksi dengan admin atau bot Asthapedia.
+        </p>
+
+        <div class="modal-specs">
+          <div class="spec-row"><span>Harga Mulai</span><strong id="mPrice" style="color:var(--accent);">Rp 0</strong></div>
+          <div class="spec-row"><span>Status Ketersediaan</span><strong id="mStock">Tersedia</strong></div>
+          <div class="spec-row"><span>Total Terjual</span><strong id="mSold">0 Terjual</strong></div>
+          <div class="spec-row"><span>Metode Bayar</span><strong>QRIS / E-Wallet / Bank</strong></div>
+        </div>
+
         <div style="display:flex;flex-direction:column;gap:9px;">
-          <a href="https://discord.gg/PqAvPRPmcv" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            🚀 Beli Otomatis via Discord (QRIS)
+          <a href="${DISCORD_URL}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Order via Discord
           </a>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <a href="https://t.me/asthapedia" target="_blank" rel="noopener noreferrer" class="btn-outline">✈️ Telegram</a>
+            <a id="mTgBtn" href="https://t.me/${TG_USER}" target="_blank" rel="noopener noreferrer" class="btn-outline">✈️ Telegram</a>
             <a id="mWaBtn" href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener noreferrer" class="btn-outline">💬 WhatsApp</a>
           </div>
         </div>
@@ -363,33 +354,16 @@ function openItem(id) {
 
   document.getElementById("mCat").textContent = d.cat;
   document.getElementById("mTitle").textContent = d.title;
-  document.getElementById("mDesc").textContent = d.desc;
+  document.getElementById("mPrice").textContent = `Mulai ${formatRupiah(d.price)}`;
+  document.getElementById("mStock").textContent = d.stock;
+  document.getElementById("mStock").style.color = d.available ? "var(--success)" : "var(--danger)";
+  document.getElementById("mSold").textContent = `${d.sold.toLocaleString("id-ID")} Terjual`;
 
-  const listEl = document.getElementById("mPrices");
-  listEl.innerHTML = d.variants.map((v, idx) => `
-    <li class="${idx === 0 ? 'selected' : ''}" onclick="selectModalVariant(this, '${d.title} - ${v.name}', '${v.label}')">
-      <span>${v.name}</span>
-      <strong>${v.label}</strong>
-    </li>
-  `).join("");
-
-  const firstVar = d.variants[0];
-  updateModalWaLink(`${d.title} - ${firstVar.name}`, firstVar.label);
-  document.getElementById("itemModal").classList.add("open");
-}
-
-function selectModalVariant(el, productName, priceLabel) {
-  document.querySelectorAll("#mPrices li").forEach(li => li.classList.remove("selected"));
-  el.classList.add("selected");
-  updateModalWaLink(productName, priceLabel);
-}
-
-function updateModalWaLink(productName, priceLabel) {
-  const msg = encodeURIComponent(`Halo Admin Asthapedia, saya ingin order:
-• Produk: ${productName}
-• Harga: ${priceLabel}
-• Metode: QRIS`);
+  const msg = encodeURIComponent(`Halo Admin Asthapedia, saya ingin order:\n• Layanan: ${d.title} (${d.cat})\n• Harga: Mulai ${formatRupiah(d.price)}\n• Metode: QRIS`);
   document.getElementById("mWaBtn").href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+  document.getElementById("mTgBtn").href = `https://t.me/${TG_USER}?text=${msg}`;
+
+  document.getElementById("itemModal").classList.add("open");
 }
 
 function closeItem() {
@@ -401,21 +375,10 @@ function initCalculator() {
   const select = document.getElementById("calcProduct");
   if (!select) return;
 
-  const options = [];
-  catalogData.forEach(item => {
-    item.variants.forEach(v => {
-      if (v.price > 0) {
-        options.push({
-          label: `${item.title} — ${v.name} (${v.label})`,
-          name: `${item.title} - ${v.name}`,
-          price: v.price
-        });
-      }
-    });
-  });
-
-  select.innerHTML = options.map((o, idx) =>
-    `<option value="${idx}" data-price="${o.price}" data-name="${o.name}" ${o.price === 58000 ? 'selected' : ''}>${o.label}</option>`
+  select.innerHTML = catalogData.map(item =>
+    `<option value="${item.id}" data-price="${item.price}" data-name="${item.title}" ${item.id === 5 ? 'selected' : ''}>
+      ${item.title} — Mulai ${formatRupiah(item.price)} (${item.stock})
+    </option>`
   ).join("");
   updateCalc();
 }
@@ -432,12 +395,10 @@ function updateCalc() {
 
   document.getElementById("calcTotal").textContent = formatRupiah(total);
 
-  const orderMsg = `Halo Asthapedia, saya mau order:
-• Layanan: ${name}
-• Jumlah: ${qty}x
-• Pembayaran: ${pay}
-• Total Estimasi: ${formatRupiah(total)}`;
+  const orderMsg = `Halo Asthapedia, saya mau order:\n• Layanan: ${name}\n• Jumlah: ${qty}x\n• Pembayaran: ${pay}\n• Total Estimasi: ${formatRupiah(total)}`;
   document.getElementById("waDirectBtn").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(orderMsg)}`;
+  const tgBtn = document.getElementById("tgDirectBtn");
+  if (tgBtn) tgBtn.href = `https://t.me/${TG_USER}?text=${encodeURIComponent(orderMsg)}`;
   return orderMsg;
 }
 
@@ -474,22 +435,45 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("asthapedia_theme", theme);
   if (icon && label) {
-    icon.textContent = theme === "space" ? "☁️" : "🌙";
-    label.textContent = theme === "space" ? "Mode Awan" : "Mode Angkasa";
+    icon.textContent = theme === "night" ? "☀️" : "🌙";
+    label.textContent = theme === "night" ? "Mode Terang" : "Mode Malam";
   }
 }
 
 function toggleTheme() {
   const current = document.documentElement.getAttribute("data-theme");
-  applyTheme(current === "cloud" ? "space" : "cloud");
+  applyTheme(current === "daylight" ? "night" : "daylight");
+}
+
+/* Scroll Reveal & Parallax Bulan */
+function initScrollAnimations() {
+  const reveals = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+      }
+    });
+  }, { threshold: 0.08 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  const moonBox = document.getElementById("moonOrbitBox");
+  if (moonBox) {
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      if (y < 450) {
+        moonBox.style.transform = `translateY(${y * 0.08}px) rotate(${y * 0.02}deg)`;
+      }
+    }, { passive: true });
+  }
 }
 
 const feedItems = [
-  "⚡ Transaksi sukses: Redfinger VIP 30 Hari terkirim otomatis via DM Discord (baru saja)",
-  "🔐 Nokos OTP WhatsApp (+62) berhasil diterima dalam 8 detik",
-  "✨ Canva Pro 12 Bulan aktif via invite tim otomatis",
-  "☁️ Redfinger VIP 7 Hari redeem sukses — Server SG Ready",
-  "💳 Pembayaran QRIS terverifikasi otomatis 24/7 tanpa antre"
+  "✨ Canva Premium, CapCut Pro, Spotify & Microsoft Office 365 siap dipesan hari ini",
+  "💳 Pembayaran mendukung QRIS semua E-Wallet & Mobile Banking",
+  "💬 Pemesanan cepat langsung melalui Discord, Telegram, atau WhatsApp resmi Asthapedia",
+  "🛡️ Seluruh layanan bergaransi penuh sesuai masa aktif paket"
 ];
 let feedIdx = 0;
 setInterval(() => {
@@ -512,12 +496,13 @@ document.addEventListener("keydown", e => {
 
 document.addEventListener("DOMContentLoaded", () => {
   initSharedLayout();
-  applyTheme(localStorage.getItem("asthapedia_theme") || "cloud");
+  applyTheme(localStorage.getItem("asthapedia_theme") || "daylight");
+  initScrollAnimations();
+  renderFeaturedHome();
 
   const params = new URLSearchParams(window.location.search);
   const catParam = params.get("cat");
   const qParam = params.get("q");
-  const itemParam = params.get("item");
 
   if (qParam) {
     searchQuery = qParam;
@@ -528,16 +513,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (document.getElementById("prodGrid")) {
-    if (catParam && ["all", "redfinger", "app", "nokos"].includes(catParam)) {
-      const tabMap = { all: 0, redfinger: 1, app: 2, nokos: 3 };
-      const tabs = document.querySelectorAll(".tab-btn");
-      filterCat(catParam, tabs[tabMap[catParam]]);
+    const validCats = ["all", "PRODUCTIVITY", "STREAMING", "UTILITY", "EDUCATION", "MUSIC", "DOMAIN"];
+    if (catParam && validCats.includes(catParam)) {
+      const targetTab = document.querySelector(`.tab-btn[data-cat="${catParam}"]`);
+      filterCat(catParam, targetTab);
     } else {
       renderCatalog();
-    }
-
-    if (itemParam !== null && !isNaN(parseInt(itemParam, 10))) {
-      openItem(parseInt(itemParam, 10));
     }
   }
 

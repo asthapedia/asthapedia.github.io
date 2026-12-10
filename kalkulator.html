@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="cloud">
+<html lang="id" data-theme="daylight">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -12,84 +12,85 @@
 <body data-page="kalkulator">
   <div class="main-wrap">
     <main class="content">
-      <div class="page-banner">
+      <div class="page-banner reveal">
         <div>
-          <h1>🧮 Kalkulator Estimasi & Alur Order</h1>
-          <p>Hitung total belanja dan salin format pesanan sebelum checkout.</p>
+          <h1>🧮 Kalkulator Estimasi Order</h1>
+          <p>Hitung total belanja dan salin format pesanan otomatis ke Discord, Telegram, atau WhatsApp.</p>
         </div>
         <a href="katalog.html" class="btn-outline">← Kembali ke Katalog</a>
       </div>
 
-      <section class="tools-grid">
-        <div class="section-card">
-          <div class="sec-header">
+      <section class="tools-grid reveal">
+        <div class="section-card calc-box">
+          <div class="sec-header" style="margin-bottom:6px;">
             <div>
-              <h2>Simulasi Total Pembayaran</h2>
-              <p>Pilih layanan, tentukan jumlah, lalu langsung salin atau kirim ke WhatsApp.</p>
+              <h2>Simulasi Pesanan</h2>
+              <p>Pilih aplikasi dari katalog, tentukan jumlah, lalu kirim format order.</p>
             </div>
           </div>
 
-          <div class="calc-box">
+          <div class="input-group">
+            <label for="calcProduct">Pilih Layanan / Aplikasi</label>
+            <select id="calcProduct" class="input-control" onchange="updateCalc()"></select>
+          </div>
+
+          <div class="form-row">
             <div class="input-group">
-              <label for="calcProduct">Pilih Layanan & Varian</label>
-              <select id="calcProduct" class="input-control" onchange="updateCalc()"></select>
+              <label for="calcQty">Jumlah Pembelian</label>
+              <input type="number" id="calcQty" class="input-control" min="1" max="50" value="1" oninput="updateCalc()" />
             </div>
+            <div class="input-group">
+              <label for="calcPay">Metode Pembayaran</label>
+              <select id="calcPay" class="input-control" onchange="updateCalc()">
+                <option value="QRIS (Semua E-Wallet / Bank)">QRIS (DANA, GoPay, OVO, Bank)</option>
+                <option value="Transfer DANA">Transfer DANA</option>
+                <option value="Transfer SeaBank / BCA">Transfer SeaBank / BCA</option>
+              </select>
+            </div>
+          </div>
 
-            <div class="form-row">
-              <div class="input-group">
-                <label for="calcQty">Jumlah (Qty)</label>
-                <input type="number" id="calcQty" class="input-control" value="1" min="1" max="100" oninput="updateCalc()" />
-              </div>
-              <div class="input-group">
-                <label for="calcPay">Metode Bayar</label>
-                <select id="calcPay" class="input-control" onchange="updateCalc()">
-                  <option value="QRIS Otomatis (Discord)">QRIS Otomatis (Discord)</option>
-                  <option value="QRIS / Transfer (Admin WA)">QRIS / Transfer (Admin WA)</option>
-                </select>
-              </div>
+          <div class="calc-summary">
+            <div>
+              <small>Total Estimasi Pembayaran</small>
+              <strong id="calcTotal">Rp 0</strong>
             </div>
+            <button type="button" class="btn-outline" onclick="copyOrderText()">📋 Salin Format Order</button>
+          </div>
 
-            <div class="calc-summary">
-              <div>
-                <small>Estimasi Total Pembayaran</small>
-                <strong id="calcTotal">Rp 58.000</strong>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn-outline" onclick="copyOrderText()">📋 Salin Format</button>
-                <a id="waDirectBtn" href="https://wa.me/628970066628" target="_blank" rel="noopener noreferrer" class="btn-primary">💬 Order via WA</a>
-              </div>
-            </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px;">
+            <a href="https://discord.gg/PqAvPRPmcv" target="_blank" rel="noopener noreferrer" class="btn-primary">Discord</a>
+            <a id="tgDirectBtn" href="https://t.me/asthapedia" target="_blank" rel="noopener noreferrer" class="btn-outline">Telegram</a>
+            <a id="waDirectBtn" href="https://wa.me/628970066628" target="_blank" rel="noopener noreferrer" class="btn-outline">WhatsApp</a>
           </div>
         </div>
 
         <div class="section-card">
-          <div class="sec-header">
+          <div class="sec-header" style="margin-bottom:12px;">
             <div>
-              <h2>⚡ Alur Order Otomatis</h2>
-              <p>3 langkah mudah transaksi instan 24 jam.</p>
+              <h2>Alur Pemesanan</h2>
+              <p>3 langkah praktis tanpa perlu registrasi akun web.</p>
             </div>
           </div>
-
           <div class="steps-list">
             <div class="step-item">
               <div class="step-num">1</div>
               <div>
-                <strong>Pilih Produk di Panel Bot</strong>
-                <p>Masuk ke server Discord Asthapedia lalu klik tombol produk yang diinginkan.</p>
+                <strong>Pilih Layanan &amp; Hitung Total</strong>
+                <p>Cek ketersediaan stok pada halaman katalog dan sesuaikan jumlah pesanan Anda.</p>
               </div>
             </div>
             <div class="step-item">
               <div class="step-num">2</div>
               <div>
-                <strong>Scan QRIS Sesuai Nominal</strong>
-                <p>Bayar melalui DANA, GoPay, OVO, ShopeePay, atau Mobile Banking mana saja.</p>
+                <strong>Hubungi Kanal Pilihan</strong>
+                <p>Klik tombol Discord, Telegram, atau WhatsApp untuk mengirim rincian pesanan.</p>
               </div>
             </div>
             <div class="step-item">
               <div class="step-num">3</div>
               <div>
-                <strong>Terima Produk di DM Discord</strong>
-                <p>Sistem otomatis memverifikasi mutasi dan mengirim kode/akun dalam &lt; 15 detik.</p>
+                <strong>Bayar QRIS &amp; Terima Akses</strong>
+                <p>Selesaikan pembayaran via QRIS dan detail akun/lisensi segera dikirimkan.</p>
               </div>
             </div>
           </div>
