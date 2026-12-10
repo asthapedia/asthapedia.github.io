@@ -54,7 +54,7 @@ const catalogData = [
 
 const WA_NUMBER = "628970066628";
 const TG_USER = "asthapedia";
-const DISCORD_URL = "https://discord.gg/PqAvPRPmcv";
+const DISCORD_URL = "https://discord.gg/mw7rJ5QQGf";
 
 let currentCategory = "all";
 let searchQuery = "";
