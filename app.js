@@ -52,7 +52,7 @@ const catalogData = [
   { id: 51, cat: "EDUCATION", title: "GitHub Student", price: 35000, oldPrice: 50000, discount: "-30%", sold: 7, stock: "Habis", available: false, featured: false }
 ];
 
-const WA_NUMBER = "628970066628";
+const WA_NUMBER = "6285142295560";
 const TG_USER = "asthapedia";
 const DISCORD_URL = "https://discord.gg/mw7rJ5QQGf";
 
