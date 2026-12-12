@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="daylight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Status & Proses Pesanan — Asthapedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="pesanan">
+  <div class="page-shell">
+    <main class="container">
+      <section class="subpage-header">
+        <div>
+          <h1>📦 Status &amp; Proses Pesanan</h1>
+          <p>Pantau perkembangan pesanan Anda, mulai dari verifikasi QRIS, proses penyiapan akun, hingga pengiriman selesai.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span class="sync-badge" id="discordSyncBadge">● Terhubung ke orders.json</span>
+          <a href="katalog.html" class="pill-btn solid">🛒 Pesan Baru</a>
+        </div>
+      </section>
+
+      <section class="white-panel">
+        <div class="catalog-controls">
+          <div class="tabs" id="orderStatusTabs">
+            <button type="button" class="tab-btn active" data-status="all" onclick="filterOrderStatus('all', this)">Semua Pesanan</button>
+            <button type="button" class="tab-btn" data-status="processing" onclick="filterOrderStatus('processing', this)">⏳ Sedang Diproses</button>
+            <button type="button" class="tab-btn" data-status="sent" onclick="filterOrderStatus('sent', this)">✅ Sudah Dikirim</button>
+          </div>
+
+          <div class="filter-selects">
+            <input
+              type="text"
+              id="orderSearchInput"
+              class="pill-input"
+              placeholder="🔍 Cari ID Order / Username..."
+              oninput="renderOrders()"
+            />
+          </div>
+        </div>
+
+        <div class="order-list" id="orderList"></div>
+      </section>
+    </main>
+
+    <footer>© 2026 Asthapedia Digital Store. Seluruh Hak Cipta Dilindungi Undang-Undang.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

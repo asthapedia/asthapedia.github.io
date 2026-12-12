@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="daylight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Asthapedia — Layanan Digital Instan 24/7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="beranda">
+  <div class="page-shell">
+    <main class="container">
+      <!-- Hero Banner dengan Efek Pop-Out Astronot & Tombol Slide -->
+      <section class="hero-carousel-wrap">
+        <button type="button" class="carousel-arrow prev" onclick="prevHeroSlide()" aria-label="Slide Sebelumnya">&#10094;</button>
+
+        <div class="hero-banner" id="heroBanner">
+          <!-- Latar belakang terpotong rapi dengan lengkungan & bintang halus -->
+          <div class="hero-banner-bg">
+            <div class="hero-arc"></div>
+            <span class="star-dot s1"></span>
+            <span class="star-dot s2"></span>
+            <span class="star-dot s3"></span>
+            <span class="star-dot s4"></span>
+            <span class="star-dot s5"></span>
+            <span class="star-dot s6"></span>
+          </div>
+
+          <!-- Konten Teks Kiri -->
+          <div class="hero-copy">
+            <div class="hero-brand-mark">ASTHAPEDIA <span>DIGITAL STORE</span></div>
+            <h1 id="heroTitle">Asthapedia</h1>
+            <p id="heroDesc">
+              Pusat aplikasi premium, tools produktivitas, layanan streaming, dan lisensi original bergaransi penuh 24/7.
+            </p>
+            <a href="katalog.html" id="heroLink" class="hero-read-more">Jelajahi Katalog</a>
+
+            <div class="hero-indicators" id="heroIndicators">
+              <button type="button" class="ind-bar active" onclick="goHeroSlide(0)" aria-label="Slide 1"></button>
+              <button type="button" class="ind-bar" onclick="goHeroSlide(1)" aria-label="Slide 2"></button>
+              <button type="button" class="ind-bar" onclick="goHeroSlide(2)" aria-label="Slide 3"></button>
+              <button type="button" class="ind-bar" onclick="goHeroSlide(3)" aria-label="Slide 4"></button>
+            </div>
+          </div>
+
+          <!-- Ilustrasi Astronot & Bulan Menonjol Keluar Banner (Pop-Out) -->
+          <div class="hero-popout-stage" aria-hidden="true">
+            <svg viewBox="0 0 320 310" class="popout-svg">
+              <defs>
+                <radialGradient id="moonGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#F8FAFC" />
+                  <stop offset="65%" stop-color="#E2E8F0" />
+                  <stop offset="100%" stop-color="#94A3B8" />
+                </radialGradient>
+                <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#DCE6F1" />
+                </linearGradient>
+                <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1E3542" />
+                  <stop offset="55%" stop-color="#2D526B" />
+                  <stop offset="100%" stop-color="#3E7CB1" />
+                </linearGradient>
+              </defs>
+
+              <!-- Bulan di belakang astronot -->
+              <circle cx="215" cy="185" r="78" fill="url(#moonGrad)" opacity="0.95" />
+              <circle cx="188" cy="162" r="12" fill="rgba(100, 116, 139, 0.22)" />
+              <circle cx="242" cy="155" r="8" fill="rgba(100, 116, 139, 0.18)" />
+              <circle cx="245" cy="208" r="15" fill="rgba(100, 116, 139, 0.22)" />
+              <circle cx="195" cy="218" r="10" fill="rgba(100, 116, 139, 0.2)" />
+
+              <!-- Garis orbit halus -->
+              <ellipse cx="185" cy="175" rx="122" ry="44" transform="rotate(-16 185 175)" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="6 6" />
+
+              <!-- Karakter Astronot Pop-Out (kepala menonjol di atas batas banner) -->
+              <g class="astro-float-group">
+                <!-- Ransel oksigen -->
+                <rect x="106" y="118" width="32" height="68" rx="12" fill="#94A3B8" stroke="#1E3542" stroke-width="3.5" />
+                <!-- Kaki kiri & kanan -->
+                <path d="M132 195 L114 246 C112 252 118 257 125 255 L138 250 L152 202" fill="url(#suitGrad)" stroke="#1E3542" stroke-width="3.5" stroke-linejoin="round" />
+                <path d="M168 195 L186 246 C188 252 182 257 175 255 L162 250 L148 202" fill="url(#suitGrad)" stroke="#1E3542" stroke-width="3.5" stroke-linejoin="round" />
+                <!-- Sepatu boot -->
+                <rect x="108" y="244" width="30" height="14" rx="7" fill="#3E7CB1" stroke="#1E3542" stroke-width="3" />
+                <rect x="162" y="244" width="30" height="14" rx="7" fill="#3E7CB1" stroke="#1E3542" stroke-width="3" />
+
+                <!-- Badan baju astronot -->
+                <rect x="122" y="114" width="66" height="86" rx="26" fill="url(#suitGrad)" stroke="#1E3542" stroke-width="3.5" />
+                <!-- Panel dada -->
+                <rect x="139" y="134" width="32" height="24" rx="6" fill="#E2E8F0" stroke="#1E3542" stroke-width="2.5" />
+                <circle cx="147" cy="144" r="3" fill="#10B981" />
+                <circle cx="155" cy="144" r="3" fill="#FBBF24" />
+                <circle cx="163" cy="144" r="3" fill="#3E7CB1" />
+                <line x1="145" y1="152" x2="165" y2="152" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" />
+
+                <!-- Tangan kiri melambai -->
+                <path d="M124 128 L88 102 C82 98 76 104 80 111 L114 146" fill="url(#suitGrad)" stroke="#1E3542" stroke-width="3.5" stroke-linejoin="round" />
+                <circle cx="82" cy="104" r="9" fill="#3E7CB1" stroke="#1E3542" stroke-width="3" />
+
+                <!-- Tangan kanan memegang bintang -->
+                <path d="M186 128 L222 146 C228 149 231 141 225 136 L192 114" fill="url(#suitGrad)" stroke="#1E3542" stroke-width="3.5" stroke-linejoin="round" />
+                <circle cx="226" cy="142" r="9" fill="#3E7CB1" stroke="#1E3542" stroke-width="3" />
+
+                <!-- Helm besar (menonjol melewati batas atas banner) -->
+                <circle cx="155" cy="72" r="46" fill="url(#suitGrad)" stroke="#1E3542" stroke-width="3.5" />
+                <!-- Antena helm -->
+                <line x1="155" y1="26" x2="155" y2="12" stroke="#1E3542" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="155" cy="10" r="6" fill="#FBBF24" stroke="#1E3542" stroke-width="2.5" />
+                <!-- Kaca visor helm -->
+                <rect x="125" y="48" width="60" height="44" rx="22" fill="url(#visorGrad)" stroke="#1E3542" stroke-width="3" />
+                <!-- Kilau visor -->
+                <path d="M136 58 Q152 52 170 58" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.85" />
+                <circle cx="174" cy="64" r="2.5" fill="#FFFFFF" opacity="0.85" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <button type="button" class="carousel-arrow next" onclick="nextHeroSlide()" aria-label="Slide Berikutnya">&#10095;</button>
+      </section>
+
+      <!-- Bento Grid Bawah (4 Kolom Persis Seperti Referensi) -->
+      <section class="bento-grid">
+        <!-- Kolom 1: Layanan Laris (2 Kartu Vertikal + Tombol Pill Lihat Semua) -->
+        <div class="bento-col bento-artwork">
+          <a href="katalog.html" class="bento-heading">Layanan Laris <span>&#10095;</span></a>
+          <div class="bento-featured-pair" id="bentoFeaturedPair"></div>
+          <a href="katalog.html" class="bento-view-more">Lihat Semua (51)</a>
+        </div>
+
+        <!-- Kolom 2: Kategori Populer (5 Tombol Pill Bertumpuk) -->
+        <div class="bento-col bento-categories">
+          <div class="bento-heading">Kategori Populer</div>
+          <div class="pill-stack">
+            <a href="katalog.html?cat=PRODUCTIVITY" class="cat-pill tone-1">
+              <span class="pill-ico">🔍</span>
+              <span>Productivity &amp; AI</span>
+            </a>
+            <a href="katalog.html?cat=STREAMING" class="cat-pill tone-2">
+              <span class="pill-ico">🔍</span>
+              <span>Streaming &amp; Film</span>
+            </a>
+            <a href="katalog.html?cat=UTILITY" class="cat-pill tone-3">
+              <span class="pill-ico">🔍</span>
+              <span>Utility &amp; VPN</span>
+            </a>
+            <a href="katalog.html?cat=EDUCATION" class="cat-pill tone-dark">
+              <span class="pill-ico">🔍</span>
+              <span>Office 365 &amp; Edu</span>
+            </a>
+            <a href="katalog.html?cat=MUSIC" class="cat-pill tone-light">
+              <span class="pill-ico">🔍</span>
+              <span>Music &amp; Audio</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom 3: 2 Kartu Persegi dengan Lencana Ikon Bulat di Pojok Kiri Atas -->
+        <div class="bento-col bento-squares">
+          <a href="pesanan.html" class="square-badge-card">
+            <span class="corner-circle-badge">⚡</span>
+            <div class="sq-art">24/7</div>
+            <div class="sq-label">Proses Instan</div>
+          </a>
+
+          <a href="panduan.html" class="square-badge-card dark-tint">
+            <span class="corner-circle-badge">🛡️</span>
+            <div class="sq-art">QRIS</div>
+            <div class="sq-label">Garansi Penuh</div>
+          </a>
+        </div>
+
+        <!-- Kolom 4: 3 Kartu Horizontal Berikon Kiri -->
+        <div class="bento-col bento-info-stack">
+          <a href="panduan.html" class="horiz-info-card">
+            <div class="horiz-emblem blue">🛡️</div>
+            <div class="horiz-text">
+              <strong>Garansi Penuh</strong>
+              <p>Penggantian akun atau lisensi baru jika terjadi kendala login selama masa aktif paket.</p>
+            </div>
+          </a>
+
+          <a href="katalog.html" class="horiz-info-card">
+            <div class="horiz-emblem teal">💳</div>
+            <div class="horiz-text">
+              <strong>QRIS All Payment</strong>
+              <p>Mendukung pembayaran DANA, OVO, GoPay, ShopeePay, dan seluruh Mobile Banking.</p>
+            </div>
+          </a>
+
+          <a href="pesanan.html" class="horiz-info-card">
+            <div class="horiz-emblem slate">📦</div>
+            <div class="horiz-text">
+              <strong>Pantau Pesanan</strong>
+              <p>Cek status pesanan Anda apakah sedang diproses atau sudah dikirim ke DM/chat.</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Asthapedia Digital Store. Seluruh Hak Cipta Dilindungi Undang-Undang.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

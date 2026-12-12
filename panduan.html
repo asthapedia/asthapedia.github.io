@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="daylight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Panduan, Garansi & Pesanan — Asthapedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="panduan">
+  <div class="page-shell">
+    <main class="container">
+      <section class="subpage-header">
+        <div>
+          <h1>📘 Panduan, Garansi &amp; Pesanan</h1>
+          <p>Ketentuan layanan resmi, prosedur klaim garansi, serta contoh status proses pesanan pembeli.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="pesanan.html" class="pill-btn solid">📦 Semua Pesanan</a>
+          <a href="https://discord.gg/mw7rJ5QQGf" target="_blank" rel="noopener noreferrer" class="pill-btn outline">Discord</a>
+        </div>
+      </section>
+
+      <!-- Kolom Contoh Proses Pemesanan -->
+      <section class="white-panel">
+        <div class="sec-header">
+          <div>
+            <h2>📦 Contoh Proses Pemesanan</h2>
+            <p>Pembeli dapat melihat apakah pesanan masih <strong>Sedang Diproses</strong> atau <strong>Sudah Dikirim</strong>.</p>
+          </div>
+          <a href="pesanan.html" class="pill-btn outline">Lihat Semua →</a>
+        </div>
+        <div class="order-list" id="panduanOrderPreview"></div>
+      </section>
+
+      <!-- Panduan & Syarat Layanan -->
+      <section class="white-panel">
+        <details open>
+          <summary>Cara Pemesanan &amp; Pembayaran QRIS</summary>
+          <ul>
+            <li>Buka halaman <a href="katalog.html" style="text-decoration:underline;font-weight:700;">Katalog Layanan</a>, pilih aplikasi yang diinginkan, lalu pilih kanal pemesanan (<strong>Discord</strong>, <strong>Telegram</strong>, atau <strong>WhatsApp</strong>).</li>
+            <li>Lakukan pembayaran menggunakan <strong>QRIS</strong> (mendukung DANA, OVO, GoPay, ShopeePay, dan seluruh Mobile Banking).</li>
+            <li>Detail akun premium, tautan invite, atau kode lisensi akan segera dikirim setelah pembayaran terkonfirmasi.</li>
+          </ul>
+        </details>
+        <details open>
+          <summary>Arti Status Pesanan (Sedang Diproses &amp; Sudah Dikirim)</summary>
+          <ul>
+            <li><strong>Sedang Diproses:</strong> Pembayaran QRIS telah diterima dan sistem/admin sedang menyiapkan akun, mengirimkan tautan undangan, atau memverifikasi lisensi Anda (estimasi 1–5 menit).</li>
+            <li><strong>Sudah Dikirim:</strong> Detail akun atau kode lisensi telah selesai dikirim ke DM Discord, chat Telegram, atau WhatsApp Anda dan siap digunakan.</li>
+          </ul>
+        </details>
+        <details open>
+          <summary>Syarat Layanan &amp; Klaim Garansi</summary>
+          <ul>
+            <li>Seluruh produk bersifat digital. Pastikan membaca keterangan paket dan memilih layanan yang sesuai sebelum melakukan pembayaran.</li>
+            <li><strong>Garansi Penuh:</strong> Penggantian akun atau lisensi baru jika terjadi kendala login selama masa aktif (wajib menyertakan bukti rekaman layar saat pertama kali akses).</li>
+            <li>Dilarang mengubah email/kata sandi pada akun tipe sharing agar garansi tetap berlaku.</li>
+          </ul>
+        </details>
+        <details open>
+          <summary>Identitas Pengelola &amp; Kontak Resmi</summary>
+          <p>
+            <strong>Merchant:</strong> Asthapedia Digital Store •
+            <strong>WhatsApp:</strong> <a href="https://wa.me/6285142295560" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">+62 851-4229-5560</a> •
+            <strong>Telegram:</strong> <a href="https://t.me/asthapedia" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">@asthapedia</a> •
+            <strong>Discord:</strong> <a href="https://discord.gg/mw7rJ5QQGf" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">discord.gg/mw7rJ5QQGf</a> •
+            <strong>Lokasi:</strong> Kota Bogor, Jawa Barat •
+            <strong>Jam Operasional:</strong> 24/7 (Admin CS 08.00–23.00 WIB)
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer>© 2026 Asthapedia Digital Store. Seluruh Hak Cipta Dilindungi Undang-Undang.</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
