@@ -30,7 +30,18 @@
           <button type="button" class="pill-btn solid" onclick="lookupOrder()" style="width:100%;padding:12px;">🔎 Cek Pesanan</button>
           <p style="font-size:.8rem;opacity:.75;">Demi keamanan, pesanan hanya bisa dicek dengan invoice dan kontak yang sama saat pemesanan.</p>
         </div>
+        <div id="localOrders"></div>
         <div class="order-list" id="orderList"></div>
+
+        <details style="margin-top:18px;">
+          <summary style="cursor:pointer;font-weight:700;">Lupa nomor invoice?</summary>
+          <div style="display:grid;gap:10px;margin:14px 0;">
+            <input type="text" id="fmName" class="pill-input" placeholder="Nama pembeli saat pemesanan" />
+            <input type="text" id="fmContact" class="pill-input" placeholder="Nomor WhatsApp / username Telegram" />
+            <button type="button" class="pill-btn solid" onclick="findMyOrders()" style="width:100%;padding:12px;">Cari Pesanan Saya</button>
+          </div>
+          <div id="myOrdersList"></div>
+        </details>
       </section>
     </main>
 

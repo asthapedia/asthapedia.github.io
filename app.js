@@ -92,7 +92,7 @@ function qrImageUrl(payload) {
 // =========================================================================
 const STORE_CONFIG = {
   supabaseUrl: "https://dmesvkvgqmkffmbejwja.supabase.co",
-  supabaseKey: "sb_publishable_hTrjSrwCYxV8ukXY-pz2Pw_kTV1wORN", // Publishable key (BUKAN secret key)
+  supabaseKey: "GANTI_DENGAN_PUBLISHABLE_KEY", // Publishable key (BUKAN secret key)
   discordInviteUrl: "https://discord.gg/mw7rJ5QQGf",
   telegramUser: "asthapedia",
   whatsappNumber: "6285142295560"
@@ -582,6 +582,110 @@ function openItem(id) {
   document.getElementById("itemModal").classList.add("open");
 }
 
+
+// Cek status pembayaran tiap 10 detik sampai pesanan lunas (atau 30 menit)
+let paymentWatchTimer = null;
+function watchPaymentStatus(invoice, contact, outEl) {
+  clearInterval(paymentWatchTimer);
+  const started = Date.now();
+  paymentWatchTimer = setInterval(async () => {
+    if (Date.now() - started > 30 * 60 * 1000) { clearInterval(paymentWatchTimer); return; }
+    if (!outEl || !outEl.isConnected) { clearInterval(paymentWatchTimer); return; }
+    try {
+      const rows = await sbRpc("lookup_order", { p_invoice: invoice, p_contact: contact });
+      const status = rows[0] && rows[0].r_status;
+      if (status && status !== "Menunggu Pembayaran") {
+        clearInterval(paymentWatchTimer);
+        outEl.innerHTML = `
+          <div style="font-size:2.4rem;line-height:1;margin:6px 0 10px;">✅</div>
+          <p><strong>Pembayaran diterima</strong></p>
+          <p style="margin-top:6px;">Invoice <strong>${invoice}</strong></p>
+          <p style="font-size:.85rem;opacity:.9;margin-top:8px;">
+            ${status === "Selesai" ? "Detail pesanan tersedia di menu Pesanan." : "Pesanan sedang kami proses. Admin akan mengirim akun Anda."}
+          </p>`;
+      }
+    } catch (e) {
+      // Gangguan sementara: coba lagi pada pengecekan berikutnya
+    }
+  }, 10000);
+}
+
+
+// =========================================================================
+// PESANAN DI PERANGKAT INI + LUPA INVOICE
+// =========================================================================
+function saveLocalOrder(invoice, contact) {
+  const list = getLocalOrders().filter(o => o.invoice !== invoice);
+  list.unshift({ invoice, contact, at: Date.now() });
+  localStorage.setItem("asthapedia_orders", JSON.stringify(list.slice(0, 10)));
+}
+function getLocalOrders() {
+  try { return JSON.parse(localStorage.getItem("asthapedia_orders") || "[]"); } catch { return []; }
+}
+function copyInvoice(invoice) {
+  if (navigator.clipboard) navigator.clipboard.writeText(invoice).catch(() => {});
+  showToast("Nomor invoice disalin");
+}
+
+let myOrdersCache = [];
+async function findMyOrders() {
+  const name = document.getElementById("fmName").value.trim();
+  const contact = document.getElementById("fmContact").value.trim();
+  const box = document.getElementById("myOrdersList");
+  if (name.length < 2 || contact.length < 5) return showToast("Isi nama dan kontak Anda");
+  try {
+    const rows = await sbRpc("list_orders", { p_contact: contact, p_customer: name });
+    myOrdersCache = rows.map(r => ({ invoice: r.r_invoice, product: r.r_product, total: r.r_total, status: r.r_status, created: r.r_created, contact }));
+    if (!myOrdersCache.length) {
+      box.innerHTML = `<div class="empty-state"><strong>Belum ada pesanan</strong><p style="font-size:0.82rem;margin-top:4px;">Pastikan nama dan kontak sama dengan saat pemesanan.</p></div>`;
+      return;
+    }
+    box.innerHTML = myOrdersCache.map((o, i) => `
+      <div class="order-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid rgba(148,163,184,.3);">
+        <div>
+          <strong>${o.invoice}</strong><br>
+          <span style="font-size:.85rem;">${o.product} • ${formatRupiah(o.total)}</span><br>
+          <span style="font-size:.78rem;opacity:.75;">${formatDate(o.created)} • ${o.status}</span>
+        </div>
+        <button type="button" class="pill-btn solid" onclick="viewMyOrder(${i})">Lihat</button>
+      </div>`).join("");
+  } catch (e) {
+    showToast(e.message);
+  }
+}
+
+function viewMyOrder(i) {
+  const o = myOrdersCache[i];
+  if (!o) return;
+  document.getElementById("lkInvoice").value = o.invoice;
+  document.getElementById("lkContact").value = o.contact;
+  lookupOrder();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderLocalOrders() {
+  const box = document.getElementById("localOrders");
+  if (!box) return;
+  const list = getLocalOrders();
+  if (!list.length) { box.innerHTML = ""; return; }
+  box.innerHTML = `
+    <div style="margin-bottom:16px;">
+      <strong>Pesanan di perangkat ini</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        ${list.map((o, i) => `<button type="button" class="pill-btn outline" onclick="openLocalOrder(${i})">${o.invoice}</button>`).join("")}
+      </div>
+    </div>`;
+  window._localOrders = list;
+}
+
+function openLocalOrder(i) {
+  const o = (window._localOrders || [])[i];
+  if (!o) return;
+  document.getElementById("lkInvoice").value = o.invoice;
+  document.getElementById("lkContact").value = o.contact;
+  lookupOrder();
+}
+
 async function startQrisCheckout() {
   const inputs = document.getElementById("mQrisIn");
   if (inputs.style.display === "none") {
@@ -607,6 +711,9 @@ async function startQrisCheckout() {
       <p style="font-size:.8rem;opacity:.85;">Cek status di menu Pesanan dengan invoice dan kontak Anda.</p>`;
     btn.style.display = "none";
     inputs.style.display = "none";
+    saveLocalOrder(row.r_invoice, contact);
+    out.insertAdjacentHTML("beforeend", `<button type="button" class="pill-btn outline" onclick="copyInvoice('${row.r_invoice}')" style="margin-top:10px;background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.7);">📋 Salin Nomor Invoice</button>`);
+    watchPaymentStatus(row.r_invoice, contact, out);
   } catch (e) {
     showToast(e.message);
   } finally {
@@ -683,6 +790,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTopNavigation();
   applyTheme(localStorage.getItem("asthapedia_theme") || "daylight");
   loadCatalog();
+  renderLocalOrders();
 
   const params = new URLSearchParams(window.location.search);
   const catParam = params.get("cat");
