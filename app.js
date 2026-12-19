@@ -44,6 +44,30 @@ function mapCatalogItem(p, sold) {
   };
 }
 
+
+// Tab kategori dibuat dari data bot (termasuk kategori Umum, Manual, dll.)
+let categoryTabsReady = false;
+function titleCase(text) {
+  return String(text).toLowerCase().replace(/(^|[\s&])(\S)/g, (m, p, c) => p + c.toUpperCase());
+}
+function renderCategoryTabs() {
+  const box = document.getElementById("categoryTabs");
+  if (!box) return;
+  const counts = {};
+  catalogData.forEach(i => { counts[i.cat] = (counts[i.cat] || 0) + 1; });
+  const cats = Object.keys(counts).sort();
+  const btn = (cat, label, count) =>
+    `<button type="button" class="tab-btn ${currentCategory === cat ? "active" : ""}" data-cat="${String(cat).replace(/"/g, "&quot;")}">${label} (${count})</button>`;
+  box.innerHTML = btn("all", "Semua", catalogData.length) + cats.map(c => btn(c, titleCase(c), counts[c])).join("");
+  if (!categoryTabsReady) {
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-cat]");
+      if (b) filterCat(b.dataset.cat, b);
+    });
+    categoryTabsReady = true;
+  }
+}
+
 async function loadCatalog() {
   try {
     const [products, stats] = await Promise.all([
@@ -56,6 +80,13 @@ async function loadCatalog() {
   } catch (e) {
     showToast("Gagal memuat katalog: " + e.message);
   }
+  // Pilih kategori dari URL (?cat=...) jika ada
+  const urlCat = new URLSearchParams(window.location.search).get("cat");
+  if (urlCat && catalogData.some(i => i.cat === urlCat)) currentCategory = urlCat;
+
+  renderCategoryTabs();
+  const more = document.querySelector(".bento-view-more");
+  if (more) more.textContent = `Lihat Semua (${catalogData.length})`;
   renderBentoFeatured();
   renderCatalog();
 }
@@ -458,6 +489,11 @@ async function lookupOrder() {
       total: o.r_total, status: o.r_status === "Selesai" ? "sent" : "processing",
       statusLabel: labels[o.r_status] || o.r_status, steps: buildOrderSteps(o.r_status)
     });
+    if (o.r_status === "Menunggu Pembayaran" || o.r_status === "Diproses") {
+      box.insertAdjacentHTML("beforeend", `<div class="card-note" style="margin-top:8px;">
+        <p style="font-size:.9rem;">Sudah transfer tetapi belum terkonfirmasi? Kirim konfirmasi ke admin:</p>
+        ${confirmButtonsHTML(o.r_invoice, o.r_product, o.r_total, false)}</div>`);
+    }
   } catch (e) {
     showToast(e.message);
   }
@@ -686,6 +722,29 @@ function openLocalOrder(i) {
   lookupOrder();
 }
 
+
+// =========================================================================
+// KONFIRMASI KE ADMIN (WhatsApp atau Discord), pesan sudah terisi otomatis
+// =========================================================================
+function confirmMessage(invoice, product, total) {
+  return `Halo Admin Asthapedia, saya sudah melakukan pembayaran.\nInvoice: ${invoice}\nProduk: ${product}\nTotal: ${formatRupiah(total)}`;
+}
+function confirmButtonsHTML(invoice, product, total, light) {
+  const text = confirmMessage(invoice, product, total);
+  const style = light ? 'background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.7);' : '';
+  const enc = encodeURIComponent(text);
+  return `
+    <div style="display:grid;gap:8px;margin-top:12px;">
+      <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${enc}" target="_blank" rel="noopener noreferrer" class="pill-btn solid" style="text-align:center;display:block;">💬 Konfirmasi via WhatsApp</a>
+      <button type="button" class="pill-btn outline" style="${style}" onclick="confirmViaDiscord(${JSON.stringify(text).replace(/"/g, "&quot;")})">🎮 Konfirmasi via Discord</button>
+    </div>`;
+}
+function confirmViaDiscord(text) {
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  showToast("Pesan konfirmasi disalin. Tempel di channel Discord.");
+  window.open(STORE_CONFIG.discordInviteUrl, "_blank", "noopener,noreferrer");
+}
+
 async function startQrisCheckout() {
   const inputs = document.getElementById("mQrisIn");
   if (inputs.style.display === "none") {
@@ -712,6 +771,7 @@ async function startQrisCheckout() {
     btn.style.display = "none";
     inputs.style.display = "none";
     saveLocalOrder(row.r_invoice, contact);
+    out.insertAdjacentHTML("beforeend", confirmButtonsHTML(row.r_invoice, activeModalProduct.title, row.r_total, true));
     out.insertAdjacentHTML("beforeend", `<button type="button" class="pill-btn outline" onclick="copyInvoice('${row.r_invoice}')" style="margin-top:10px;background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.7);">📋 Salin Nomor Invoice</button>`);
     watchPaymentStatus(row.r_invoice, contact, out);
   } catch (e) {
