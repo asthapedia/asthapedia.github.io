@@ -986,16 +986,19 @@ body.drawer-open {
 }
 
 /* ===== Tampilan admin untuk HP ===== */
-.admin-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none;
-  grid-template-columns: repeat(5, 1fr); background: rgba(255,255,255,.96); border-top: 1px solid #e2e8f0;
-  padding: 6px 4px 10px; box-shadow: 0 -8px 24px -14px rgba(15,23,42,.35); }
+/* Navigasi bawah admin: selalu menempel di dasar layar, tidak ikut tergulir */
+html { max-width: 100%; overflow-x: hidden; }
+.admin-nav { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; z-index: 60; display: none;
+  grid-template-columns: repeat(5, 1fr); background: var(--card); border-top: 1px solid var(--border);
+  padding: 6px 4px calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 24px -14px rgba(15,23,42,.35);
+  transform: translateZ(0); -webkit-transform: translateZ(0); will-change: transform; }
 .admin-nav button { background: none; border: none; display: flex; flex-direction: column; align-items: center;
-  gap: 2px; color: #64748b; padding: 6px 2px; border-radius: 12px; cursor: pointer; font-weight: 600; }
+  gap: 2px; color: var(--text-muted); padding: 6px 2px; border-radius: 12px; cursor: pointer; font-weight: 600; }
 .admin-nav button span { font-size: 1.15rem; line-height: 1; }
 .admin-nav button small { font-size: .68rem; }
-.admin-nav button.active { color: #3b5998; background: #eef2ff; }
+.admin-nav button.active { color: var(--primary); background: var(--bg-soft); }
 body.logged-in .admin-nav { display: grid; }
-#admin-main { padding-bottom: 96px; }
+#admin-main { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 .card { border-radius: 16px; }
 @media (max-width: 760px) {
   .tab-bar { display: none; }
@@ -1003,5 +1006,6 @@ body.logged-in .admin-nav { display: grid; }
   .stat-val { font-size: 1.05rem; }
   .grid-2 { grid-template-columns: 1fr; }
   table { font-size: .8rem; }
-  .header-inner { padding: 12px 14px; }
+  .header-inner { padding: 12px 14px; flex-wrap: wrap; }
+  .header-actions { flex-wrap: wrap; gap: 6px; }
 }
