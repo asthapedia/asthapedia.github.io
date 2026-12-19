@@ -21,11 +21,13 @@ async function init() {
   }
 }
 function showLogin() {
+  document.body.classList.remove("logged-in");
   $("admin-login").style.display = "block";
   $("admin-main").style.display = "none";
   $("logout-btn").style.display = "none";
 }
 function showPanel() {
+  document.body.classList.add("logged-in");
   $("admin-login").style.display = "none";
   $("admin-main").style.display = "block";
   $("logout-btn").style.display = "inline-flex";
@@ -61,11 +63,10 @@ $("login-form").addEventListener("submit", async e => {
 $("logout-btn").addEventListener("click", () => { auth.logout(); showLogin(); });
 
 /* ---------- tab ---------- */
-document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  $(btn.dataset.tab).classList.add("active");
+document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === btn.dataset.tab));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === btn.dataset.tab));
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }));
 
 /* ---------- rekap ---------- */
@@ -234,6 +235,8 @@ async function loadOrders() {
         <td>
           ${o.status === "Menunggu Pembayaran" ? `<button class="btn btn-primary btn-sm" data-paid="${esc(o.invoice)}">Tandai Lunas</button>
           <button class="btn btn-danger btn-sm" data-cancel="${esc(o.invoice)}">Batalkan</button>` : ""}
+          ${o.status === "Selesai" ? `<button class="btn btn-primary btn-sm" data-kirim="${esc(o.invoice)}">${o.delivered_data ? "Ubah Akun" : "Kirim Akun"}</button>
+          ${o.delivered_data ? `<div style="font-size:.75rem;color:var(--success);margin-top:4px;">✔ Akun sudah dikirim</div>` : `<div style="font-size:.75rem;color:#b45309;margin-top:4px;">Belum ada akun</div>`}` : ""}
         </td></tr>`).join("") + `</table>`
     : `<p style="color:var(--text-muted);">Tidak ada pesanan.</p>`;
 }
@@ -243,6 +246,20 @@ $("ord-filter").addEventListener("change", loadOrders);
 $("ord-table").addEventListener("click", async e => {
   const paid = e.target.closest("[data-paid]");
   const cancel = e.target.closest("[data-cancel]");
+  const kirim = e.target.closest("[data-kirim]");
+  if (kirim) {
+    const inv = kirim.dataset.kirim;
+    const order = adminOrders.find(x => x.invoice === inv);
+    const text = prompt(`Data akun untuk ${inv}${order ? " (" + order.product_name + ")" : ""}.\nFormat bebas, contoh: email|password`, order && order.delivered_data ? order.delivered_data : "");
+    if (text === null) return;
+    if (!text.trim()) return showToast("Data akun tidak boleh kosong");
+    try {
+      await api.update("orders", `invoice=eq.${encodeURIComponent(inv)}`, { delivered_data: text.trim() });
+      showToast("Akun dikirim ke halaman Cek Pesanan pembeli.");
+      await loadOrders();
+    } catch (ex) { showToast("Gagal mengirim akun: " + ex.message); }
+    return;
+  }
   try {
     if (paid) {
       if (!confirm("Tandai pesanan ini sudah dibayar?")) return;
