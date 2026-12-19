@@ -19,13 +19,14 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <span class="sync-badge" id="discordSyncBadge">● Terhubung ke database</span>
+          <a href="pantau.html" class="pill-btn outline">📡 Pantau Langsung</a>
           <a href="katalog.html" class="pill-btn solid">🛒 Pesan Baru</a>
         </div>
       </section>
 
       <section class="white-panel">
         <div style="display:grid;gap:10px;margin-bottom:16px;">
-          <input type="text" id="lkInvoice" class="pill-input" placeholder="Nomor invoice, contoh AST-261218-0001" />
+          <input type="text" id="lkInvoice" class="pill-input" placeholder="Nomor invoice, contoh AST-261218-3F9A1C7E" />
           <input type="text" id="lkContact" class="pill-input" placeholder="Nomor WhatsApp / username Telegram" />
           <button type="button" class="pill-btn solid" onclick="lookupOrder()" style="width:100%;padding:12px;">🔎 Cek Pesanan</button>
           <p style="font-size:.8rem;opacity:.75;">Demi keamanan, pesanan hanya bisa dicek dengan invoice dan kontak yang sama saat pemesanan.</p>

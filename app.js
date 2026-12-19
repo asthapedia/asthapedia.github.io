@@ -664,8 +664,9 @@ function watchPaymentStatus(invoice, contact, outEl) {
           <p><strong>Pembayaran diterima</strong></p>
           <p style="margin-top:6px;">Invoice <strong>${invoice}</strong></p>
           <p style="font-size:.85rem;opacity:.9;margin-top:8px;">
-            ${status === "Selesai" ? "Detail pesanan tersedia di menu Pesanan." : "Pesanan sedang kami proses. Admin akan mengirim akun Anda."}
-          </p>`;
+            Admin sedang menyiapkan akun Anda. Pantau prosesnya langsung, tanpa perlu memasukkan invoice lagi.
+          </p>
+          <a href="pantau.html?inv=${encodeURIComponent(invoice)}" class="pill-btn outline" style="display:flex;margin-top:12px;background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.7);">📡 Pantau Pesanan</a>`;
       }
     } catch (e) {
       // Gangguan sementara: coba lagi pada pengecekan berikutnya

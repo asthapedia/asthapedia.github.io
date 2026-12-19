@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="daylight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Pantau Pesanan — Asthapedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .live-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+    .live-badge { font-size:.78rem; font-weight:700; padding:7px 13px; border-radius:99px; background:rgba(16,185,129,.14); color:#047857; display:inline-flex; align-items:center; gap:7px; }
+    .live-badge.off { background:rgba(100,116,139,.18); color:#475569; }
+    .live-dot { width:8px; height:8px; border-radius:50%; background:#10b981; animation:livepulse 1.6s infinite; }
+    .live-badge.off .live-dot { background:#94a3b8; animation:none; }
+    @keyframes livepulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.55);} 70%{box-shadow:0 0 0 8px rgba(16,185,129,0);} 100%{box-shadow:0 0 0 0 rgba(16,185,129,0);} }
+    .pantau-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+    .pantau-chips .pill-btn.active { background:var(--bg-pill-2); color:#fff; border-color:transparent; }
+    .akun-box { margin-top:14px; padding:16px; border-radius:16px; border:1.5px solid rgba(16,185,129,.5); background:rgba(16,185,129,.08); }
+    .akun-box pre { white-space:pre-wrap; word-break:break-all; background:rgba(148,163,184,.18); padding:12px; border-radius:12px; font-size:.92rem; margin:8px 0 10px; font-family:inherit; }
+    .wait-box { margin-top:14px; padding:14px 16px; border-radius:16px; background:rgba(251,191,36,.16); font-size:.9rem; }
+    .info-box { margin-top:14px; padding:14px 16px; border-radius:16px; background:rgba(148,163,184,.16); font-size:.88rem; }
+    .pantau-form { display:grid; gap:10px; max-width:460px; }
+    .pantau-note { font-size:.8rem; opacity:.75; margin-top:10px; }
+  </style>
+</head>
+<body data-page="pantau">
+  <div class="page-shell">
+    <main class="container">
+      <section class="subpage-header">
+        <div>
+          <h1>📡 Pantau Pesanan</h1>
+          <p>Status pesanan Anda diperbarui otomatis. Tidak perlu memasukkan nomor invoice lagi.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <a href="pesanan.html" class="pill-btn outline">📦 Cek Manual</a>
+          <a href="katalog.html" class="pill-btn solid">🛒 Pesan Baru</a>
+        </div>
+      </section>
+
+      <section class="white-panel">
+        <div id="pantauChips" class="pantau-chips"></div>
+        <div class="live-bar" id="liveBar" style="display:none;">
+          <span class="live-badge" id="liveBadge"><span class="live-dot"></span><span id="liveText">Memantau langsung…</span></span>
+          <button type="button" class="pill-btn outline" id="refreshBtn">🔄 Perbarui</button>
+        </div>
+        <div id="pantauBody"></div>
+        <p class="pantau-note">Detail akun hanya tampil di perangkat ini setelah admin mengirimnya. Jangan bagikan halaman ini ke orang lain.</p>
+      </section>
+    </main>
+
+    <footer>© 2026 Asthapedia Digital Store. Seluruh Hak Cipta Dilindungi Undang-Undang.</footer>
+  </div>
+  <script src="app.js"></script>
+  <script src="pantau.js"></script>
+</body>
+</html>
