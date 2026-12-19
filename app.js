@@ -177,13 +177,71 @@ function formatRupiah(num) {
   return "Rp " + Number(num || 0).toLocaleString("id-ID");
 }
 
+
+// =========================================================================
+// SIDEBAR MENU (garis tiga), gaya sama dengan website uji coba
+// =========================================================================
+function injectDrawer() {
+  if (document.getElementById("astDrawer")) return;
+  const css = `
+    .ast-drawer-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:300}
+    .ast-drawer-backdrop.open{opacity:1;pointer-events:auto}
+    .ast-drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,82vw);background:#ffffff;color:#1e293b;transform:translateX(-105%);transition:transform .25s ease;z-index:301;padding:18px 16px;overflow-y:auto;box-shadow:0 20px 50px -20px rgba(15,23,42,.5)}
+    .ast-drawer.open{transform:none}
+    [data-theme="night"] .ast-drawer{background:#0f172a;color:#e2e8f0}
+    .ast-drawer-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,.3)}
+    .ast-drawer-top button{border:1px solid rgba(148,163,184,.5);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;font-weight:600;cursor:pointer}
+    .ast-drawer-sec{margin:18px 0 6px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
+    .ast-drawer-links{display:flex;flex-direction:column;gap:6px}
+    .ast-drawer-links a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;text-decoration:none;color:inherit;background:rgba(148,163,184,.12);font-weight:600;font-size:.95rem;white-space:nowrap}
+    .ast-drawer-links a.active{background:rgba(79,70,229,.18);color:#4f46e5}
+    .ast-drawer-ico{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;font-size:1rem}
+    .ast-drawer-lbl{flex:1;overflow:hidden;text-overflow:ellipsis}
+    .ast-drawer-arr{opacity:.45}`;
+  const page = document.body.dataset.page || "";
+  const menu = [
+    { href: "index.html", label: "Beranda", ico: "🏠", id: "beranda" },
+    { href: "katalog.html", label: "Katalog", ico: "🛒", id: "katalog" },
+    { href: "pesanan.html", label: "Cek Pesanan & Garansi", ico: "📦", id: "pesanan" },
+    { href: "panduan.html", label: "Panduan Cara Beli", ico: "📘", id: "panduan" }
+  ];
+  const contact = [
+    { href: `https://wa.me/${STORE_CONFIG.whatsappNumber}`, label: "WhatsApp Admin", ico: "💬" },
+    { href: STORE_CONFIG.discordInviteUrl, label: "Server Discord", ico: "🎮" },
+    { href: `https://t.me/${STORE_CONFIG.telegramUser}`, label: "Bot Telegram", ico: "✈️" }
+  ];
+  const row = (m, ext) => `<a href="${m.href}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""} class="${!ext && m.id === page ? "active" : ""}">
+      <span class="ast-drawer-ico">${m.ico}</span><span class="ast-drawer-lbl">${m.label}</span><span class="ast-drawer-arr">&rsaquo;</span></a>`;
+  document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
+  document.body.insertAdjacentHTML("beforeend", `
+    <div class="ast-drawer-backdrop" id="astBackdrop" onclick="closeSideMenu()"></div>
+    <aside class="ast-drawer" id="astDrawer" aria-label="Menu">
+      <div class="ast-drawer-top"><strong>Menu Asthapedia</strong><button type="button" onclick="closeSideMenu()">Tutup</button></div>
+      <div class="ast-drawer-links" style="margin-top:12px">${menu.map(m => row(m, false)).join("")}</div>
+      <div class="ast-drawer-sec">Kontak Admin</div>
+      <div class="ast-drawer-links">${contact.map(m => row(m, true)).join("")}</div>
+    </aside>`);
+}
+
+function openSideMenu() {
+  document.getElementById("astDrawer").classList.add("open");
+  document.getElementById("astBackdrop").classList.add("open");
+}
+
+function closeSideMenu() {
+  const d = document.getElementById("astDrawer");
+  const b = document.getElementById("astBackdrop");
+  if (d) d.classList.remove("open");
+  if (b) b.classList.remove("open");
+}
+
 function initTopNavigation() {
   const page = document.body.dataset.page || "beranda";
 
   const navbarHTML = `
     <header class="top-navbar">
       <div class="nav-left-icons">
-        <a href="pesanan.html" class="icon-square-btn dark" title="Status Pesanan">📦</a>
+        <button type="button" class="icon-square-btn dark" onclick="openSideMenu()" aria-label="Menu" title="Menu">☰</button>
         <button type="button" class="icon-square-btn soft-blue" id="themeToggle" onclick="toggleTheme()" title="Ganti Tema">🌙</button>
       </div>
 
@@ -218,6 +276,8 @@ function initTopNavigation() {
     </nav>
     <div class="toast" id="toast">Tersalin!</div>
   `;
+
+  injectDrawer();
 
   const shell = document.querySelector(".page-shell");
   if (shell) shell.insertAdjacentHTML("afterbegin", navbarHTML);
@@ -486,8 +546,8 @@ function ensureModal() {
             🚀 Order via Discord
           </button>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <a id="mTgBtn" href="https://t.me/${STORE_CONFIG.telegramUser}" target="_blank" rel="noopener noreferrer" class="pill-btn outline" style="border-color:#fff;color:#fff;">✈️ Telegram</a>
-            <a id="mWaBtn" href="https://wa.me/${STORE_CONFIG.whatsappNumber}" target="_blank" rel="noopener noreferrer" class="pill-btn outline" style="border-color:#fff;color:#fff;">💬 WhatsApp</a>
+            <a id="mTgBtn" href="https://t.me/${STORE_CONFIG.telegramUser}" target="_blank" rel="noopener noreferrer" class="pill-btn outline" style="background:rgba(255,255,255,.14);color:#ffffff;border:1.5px solid rgba(255,255,255,.7);text-align:center;justify-content:center;font-weight:700;">✈️ Telegram</a>
+            <a id="mWaBtn" href="https://wa.me/${STORE_CONFIG.whatsappNumber}" target="_blank" rel="noopener noreferrer" class="pill-btn outline" style="background:rgba(255,255,255,.14);color:#ffffff;border:1.5px solid rgba(255,255,255,.7);text-align:center;justify-content:center;font-weight:700;">💬 WhatsApp</a>
           </div>
         </div>
       </div>
@@ -616,7 +676,7 @@ function toggleTheme() {
 }
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeItem();
+  if (e.key === "Escape") { closeItem(); closeSideMenu(); }
 });
 
 document.addEventListener("DOMContentLoaded", () => {
