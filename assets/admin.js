@@ -172,6 +172,7 @@ $("prod-form").addEventListener("submit", async e => {
     flash_sale: $("p-flash").checked,
     bundle: $("p-bundle").checked,
     description: $("p-desc").value.trim(),
+    usage_guide: $("p-usage").value.trim(),
     active: $("p-active").checked,
     updated_at: new Date().toISOString()
   };
@@ -200,6 +201,7 @@ $("prod-table").addEventListener("click", async e => {
     $("p-stock").value = p.stock;
     $("p-warranty").value = p.warranty_days;
     $("p-desc").value = p.description;
+    $("p-usage").value = p.usage_guide || "";
     $("p-flash").checked = p.flash_sale;
     $("p-bundle").checked = p.bundle;
     $("p-active").checked = p.active;
@@ -236,7 +238,7 @@ async function loadOrders() {
           ${o.status === "Menunggu Pembayaran" ? `<button class="btn btn-primary btn-sm" data-paid="${esc(o.invoice)}">Tandai Lunas</button>
           <button class="btn btn-danger btn-sm" data-cancel="${esc(o.invoice)}">Batalkan</button>` : ""}
           ${o.status === "Selesai" ? `<button class="btn btn-primary btn-sm" data-kirim="${esc(o.invoice)}">${o.delivered_data ? "Ubah Akun" : "Kirim Akun"}</button>
-          ${o.delivered_data ? `<div style="font-size:.75rem;color:var(--success);margin-top:4px;">✔ Akun sudah dikirim</div>` : `<div style="font-size:.75rem;color:#b45309;margin-top:4px;">Belum ada akun</div>`}` : ""}
+          ${o.delivered_data ? `<div style="font-size:.75rem;color:var(--success);margin-top:4px;">✔ Akun sudah dikirim</div><button class="btn btn-outline btn-sm" data-kabari="${esc(o.invoice)}" style="margin-top:6px;">📨 Kabari WA</button>` : `<div style="font-size:.75rem;color:#b45309;margin-top:4px;">Belum ada akun</div>`}` : ""}
         </td></tr>`).join("") + `</table>`
     : `<p style="color:var(--text-muted);">Tidak ada pesanan.</p>`;
 }
@@ -258,7 +260,14 @@ $("ord-table").addEventListener("click", async e => {
       if (!Array.isArray(updated) || updated.length === 0) throw new Error("Tidak ada data yang tersimpan (cek izin/RLS tabel orders di Supabase)");
       showToast("Akun dikirim ke halaman Cek Pesanan pembeli.");
       await loadOrders();
+      if (order) showKabariBox(order);
     } catch (ex) { showToast("Gagal mengirim akun: " + ex.message); }
+    return;
+  }
+  const kabari = e.target.closest("[data-kabari]");
+  if (kabari) {
+    const order = adminOrders.find(x => x.invoice === kabari.dataset.kabari);
+    if (order) showKabariBox(order);
     return;
   }
   try {
@@ -332,3 +341,52 @@ $("set-form").addEventListener("submit", async e => {
 });
 
 document.addEventListener("DOMContentLoaded", init);
+
+/* ---------- kabari pembeli setelah akun dikirim ---------- */
+function pantauLink(invoice) {
+  return new URL("pantau.html?inv=" + encodeURIComponent(invoice), location.href).href;
+}
+
+// Hanya nomor WhatsApp yang bisa dikirimi lewat wa.me; @username Telegram dikembalikan null
+function toWaNumber(contact) {
+  const raw = String(contact || "").trim();
+  if (!/^\+?[\d\s()-]{8,}$/.test(raw)) return null;
+  let d = raw.replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("0")) d = "62" + d.slice(1);
+  else if (d.startsWith("8")) d = "62" + d;
+  return d.startsWith("62") && d.length >= 10 ? d : null;
+}
+
+function kabariMessage(order) {
+  return `Halo ${order.customer || "Kak"}, akun untuk pesanan Anda sudah siap.\n\n` +
+    `Produk: ${order.product_name}\nInvoice: ${order.invoice}\n\n` +
+    `Lihat detailnya di halaman Pantau Pesanan:\n${pantauLink(order.invoice)}\n\n` +
+    `Jika diminta, masukkan nomor WhatsApp yang Anda pakai saat memesan.\nTerima kasih 🙏 Asthapedia`;
+}
+
+function showKabariBox(order) {
+  document.getElementById("kabariBox")?.remove();
+  const msg = kabariMessage(order);
+  const wa = toWaNumber(order.contact);
+  const box = document.createElement("div");
+  box.id = "kabariBox";
+  box.className = "kabari-box";
+  box.innerHTML = `
+    <div class="kabari-head"><strong>Kabari pembeli</strong><button type="button" class="kabari-close" aria-label="Tutup">✕</button></div>
+    <p class="kabari-sub">${esc(order.invoice)} • ${esc(order.customer || "-")} • ${esc(order.contact || "-")}</p>
+    <textarea class="form-control" rows="7" readonly></textarea>
+    <div class="kabari-actions">
+      ${wa
+        ? `<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">💬 Kabari via WhatsApp</a>`
+        : `<span class="kabari-note">Kontak ini bukan nomor WhatsApp (mungkin Telegram). Salin pesan lalu kirim manual.</span>`}
+      <button type="button" class="btn btn-outline" data-copy-kabari>📋 Salin Pesan</button>
+    </div>`;
+  box.querySelector("textarea").value = msg;
+  box.querySelector(".kabari-close").onclick = () => box.remove();
+  box.querySelector("[data-copy-kabari]").onclick = () => {
+    if (!navigator.clipboard) return showToast("Browser tidak mendukung salin otomatis");
+    navigator.clipboard.writeText(msg).then(() => showToast("Pesan disalin.")).catch(() => showToast("Gagal menyalin, salin manual."));
+  };
+  document.body.appendChild(box);
+}
