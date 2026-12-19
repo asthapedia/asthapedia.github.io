@@ -4,6 +4,7 @@
 (function () {
   const POLL_MS = 8000;                 // jeda pengecekan
   const MAX_MS = 3 * 60 * 60 * 1000;    // berhenti otomatis setelah 3 jam
+  const WARRANTY_LEFT_FIELD = "r_warranty_left";   // nama kolom sisa hari garansi di fungsi lookup_order
   const $ = id => document.getElementById(id);
 
   let current = null;       // { invoice, contact }
@@ -64,6 +65,7 @@
 
   function render(row) {
     const stage = stageOf(row);
+    const deadline = stage === "waiting" ? paymentDeadline(row, null) : null;
     const card = createOrderCardHTML({
       orderId: row.r_invoice, product: escHtml(row.r_product), buyer: "Pelanggan", channel: "Web",
       total: row.r_total, status: stage === "delivered" ? "sent" : "processing",
@@ -73,16 +75,23 @@
     let extra = "";
     if (stage === "delivered") {
       extra = `
-        <div class="akun-box">
-          <p style="font-weight:800;">📦 Detail akun Anda</p>
-          <pre id="akunText">${escHtml(row.r_delivered)}</pre>
-          <button type="button" class="pill-btn solid" id="copyAkunBtn">📋 Salin Detail Akun</button>
-          <p style="font-size:.8rem;opacity:.8;margin-top:10px;">Simpan detail ini dengan aman. Jangan mengubah password akun.</p>
+        ${warrantyHTML(row)}
+        <div class="akun-grid">
+          <div class="akun-box">
+            <p style="font-weight:800;">📦 Detail akun Anda</p>
+            <pre id="akunText">${escHtml(row.r_delivered)}</pre>
+            <button type="button" class="pill-btn solid" id="copyAkunBtn">📋 Salin Detail Akun</button>
+            <p style="font-size:.8rem;opacity:.8;margin-top:10px;">Simpan detail ini dengan aman. Jangan mengubah password akun.</p>
+          </div>
+          <div class="guide-box">
+            <p style="font-weight:800;">📘 Petunjuk Pemakaian</p>
+            <div id="usageGuideBody" style="font-size:.9rem;margin-top:8px;">Memuat petunjuk…</div>
+          </div>
         </div>`;
     } else if (stage === "preparing") {
       extra = `<div class="wait-box">⏳ Pembayaran sudah diterima. Admin sedang menyiapkan akun Anda. Biarkan halaman ini terbuka, detail akun akan muncul sendiri.</div>`;
     } else if (stage === "waiting") {
-      extra = `<div class="info-box">Belum ada pembayaran terdeteksi. Setelah transfer, status berubah otomatis dalam beberapa detik. Sudah bayar tapi belum berubah? ${confirmButtonsHTML(row.r_invoice, row.r_product, row.r_total, false)}</div>`;
+      extra = (deadline ? countdownHTML(deadline) : "") + `<div class="info-box">Belum ada pembayaran terdeteksi. Setelah transfer, status berubah otomatis dalam beberapa detik. Sudah bayar tapi belum berubah? ${confirmButtonsHTML(row.r_invoice, row.r_product, row.r_total, false)}</div>`;
     } else if (stage === "refund") {
       extra = `<div class="info-box">Pesanan ini perlu direfund. Silakan hubungi admin lewat WhatsApp atau Discord.</div>`;
     }
@@ -93,12 +102,43 @@
     }
 
     $("pantauBody").innerHTML = card + extra;
+    if (stage === "delivered") loadUsageGuide(row.r_product);
     const copyBtn = $("copyAkunBtn");
     if (copyBtn) copyBtn.addEventListener("click", () => {
       const text = $("akunText").textContent;
       if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
       showToast("Detail akun disalin");
     });
+  }
+
+  function warrantyHTML(row) {
+    const left = row[WARRANTY_LEFT_FIELD];
+    if (left === undefined || left === null || left === "") return "";
+    const n = Math.floor(Number(left));
+    return n > 0
+      ? `<p class="garansi-line">🛡️ Sisa garansi: <strong>${n} hari</strong></p>`
+      : `<p class="garansi-line">🛡️ Masa garansi sudah berakhir</p>`;
+  }
+
+  // Petunjuk pemakaian per produk diambil dari tabel products (kolom usage_guide)
+  const guideCache = new Map();
+  async function loadUsageGuide(productName) {
+    const key = String(productName || "");
+    let text = guideCache.get(key);
+    if (text === undefined) {
+      try {
+        const rows = await sbSelect("products", `select=usage_guide&name=eq.${encodeURIComponent(key)}&limit=1`);
+        text = rows && rows[0] && rows[0].usage_guide ? String(rows[0].usage_guide).trim() : "";
+        guideCache.set(key, text);
+      } catch (e) {
+        text = "";   // gangguan sementara: tampilkan teks cadangan, coba lagi saat render berikutnya
+      }
+    }
+    const body = $("usageGuideBody");
+    if (!body) return;
+    body.innerHTML = text
+      ? `<div style="white-space:pre-wrap;">${escHtml(text)}</div>`
+      : `<p>Belum ada petunjuk untuk produk ini. Tanyakan ke admin lewat WhatsApp atau Discord bila perlu.</p>`;
   }
 
   function renderChips() {

@@ -791,10 +791,16 @@ async function startQrisCheckout() {
     const payload = buildDynamicQris(settings.qris_static, row.r_total);
     const out = document.getElementById("mQrisOut");
     out.style.display = "block";
+    const deadline = paymentDeadline(row, Date.now());
     out.innerHTML = `
       <p style="font-size:.85rem;">Invoice</p><p><strong>${row.r_invoice}</strong></p>
-      ${payload ? `<img src="${qrImageUrl(payload)}" alt="QRIS" style="width:220px;max-width:100%;background:#fff;padding:8px;border-radius:12px;">` : `<p>QRIS belum tersedia, silakan hubungi admin.</p>`}
+      ${payload ? `<img id="qrisImg" src="${qrImageUrl(payload)}" alt="QRIS" style="width:220px;max-width:100%;background:#fff;padding:8px;border-radius:12px;">` : `<p>QRIS belum tersedia, silakan hubungi admin.</p>`}
+      ${payload ? `<div class="qris-actions">
+        <button type="button" class="pill-btn outline" onclick="copyNominal(${Math.round(Number(row.r_total))})">💰 Salin Nominal</button>
+        <button type="button" class="pill-btn outline" onclick="saveQrImage('${row.r_invoice}')">💾 Simpan QR</button>
+      </div>` : ""}
       <p style="margin-top:10px;">Transfer tepat <strong>${formatRupiah(row.r_total)}</strong><br>(termasuk kode unik ${row.r_unique})</p>
+      ${deadline ? countdownHTML(deadline, "reorderQris()", "qrisImg") : ""}
       <p style="font-size:.8rem;opacity:.85;">Cek status di menu Pesanan dengan invoice dan kontak Anda.</p>`;
     btn.style.display = "none";
     inputs.style.display = "none";
@@ -893,3 +899,100 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
+
+// =========================================================================
+// BATAS WAKTU BAYAR (hitung mundur), SALIN NOMINAL, SIMPAN QR
+// Batas bayar 15 menit harus sama dengan aturan pembatalan otomatis di bot/database.
+// =========================================================================
+const PAYMENT_WINDOW_MS = 15 * 60 * 1000;
+
+function parseDbTime(value) {
+  if (!value) return NaN;
+  let s = String(value).trim().replace(" ", "T").replace(/(\.\d{3})\d+/, "$1");   // Safari tidak menerima mikrodetik
+  if (!/(Z|[+-]\d{2}:?\d{2})$/i.test(s)) s += "Z";                              // tanpa zona waktu dianggap UTC
+  return Date.parse(s);
+}
+
+// Tenggat bayar: pakai r_expires_at bila ada, jika tidak dihitung dari r_created + batas bayar
+function paymentDeadline(row, fallbackStartMs) {
+  const exp = parseDbTime(row.r_expires_at);
+  if (!isNaN(exp)) return exp;
+  const created = parseDbTime(row.r_created);
+  if (!isNaN(created)) return created + PAYMENT_WINDOW_MS;
+  return fallbackStartMs ? fallbackStartMs + PAYMENT_WINDOW_MS : null;
+}
+
+function formatCountdown(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), sec = total % 60;
+  const pad = n => String(n).padStart(2, "0");
+  return h ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+}
+
+function countdownHTML(deadlineMs, reorderAction, dimTargetId) {
+  const reorderBtn = reorderAction
+    ? `<button type="button" class="pill-btn solid" onclick="${reorderAction}">🔁 Buat Pesanan Ulang</button>`
+    : `<a href="katalog.html" class="pill-btn solid">🔁 Buat Pesanan Ulang</a>`;
+  const initial = formatCountdown(deadlineMs - Date.now());
+  return `
+    <div class="cd-box" data-deadline="${deadlineMs}"${dimTargetId ? ` data-dim="${dimTargetId}"` : ""}>
+      <div class="cd-live">⏱️ Selesaikan pembayaran dalam <strong class="cd-clock">${initial}</strong></div>
+      <div class="cd-expired">
+        <p><strong>Batas waktu pembayaran habis.</strong> Pesanan ini akan dibatalkan otomatis.</p>
+        <p>Sudah transfer? Kirim konfirmasi ke admin dulu sebelum membuat pesanan baru.</p>
+        ${reorderBtn}
+      </div>
+    </div>`;
+}
+
+function tickCountdowns() {
+  const now = Date.now();
+  document.querySelectorAll(".cd-box[data-deadline]").forEach(box => {
+    const left = Number(box.dataset.deadline) - now;
+    const expired = left <= 0;
+    box.classList.toggle("is-expired", expired);
+    const clock = box.querySelector(".cd-clock");
+    if (clock && !expired) clock.textContent = formatCountdown(left);
+    if (box.dataset.dim) {
+      const img = document.getElementById(box.dataset.dim);
+      if (img) img.classList.toggle("qr-expired", expired);
+    }
+  });
+}
+setInterval(tickCountdowns, 1000);
+
+function reorderQris() {
+  if (!activeModalProduct) return;
+  clearInterval(paymentWatchTimer);
+  openItem(activeModalProduct.id);
+  document.getElementById("mQrisBtn").textContent = "💳 Bayar via QRIS";
+}
+
+function copyNominal(amount) {
+  if (!navigator.clipboard) return showToast("Browser tidak mendukung salin otomatis");
+  navigator.clipboard.writeText(String(amount))
+    .then(() => showToast(`Nominal ${formatRupiah(amount)} disalin`))
+    .catch(() => showToast("Gagal menyalin, silakan salin manual"));
+}
+
+async function saveQrImage(invoice) {
+  const img = document.getElementById("qrisImg");
+  if (!img) return showToast("QR belum tersedia");
+  const src = img.src;
+  try {
+    const res = await fetch(src);
+    if (!res.ok) throw new Error("gagal mengunduh");
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `QRIS-${invoice}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    showToast("QR disimpan");
+  } catch (e) {
+    window.open(src, "_blank", "noopener,noreferrer");
+    showToast("Tekan lama gambar QR, lalu pilih Simpan");
+  }
+}

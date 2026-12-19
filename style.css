@@ -1031,3 +1031,23 @@ footer {
     display: flex;
   }
 }
+
+/* ===== Batas bayar (hitung mundur), salin nominal, sisa garansi, petunjuk pemakaian ===== */
+.cd-box { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(251, 191, 36, .18); font-size: .9rem; }
+.cd-box .cd-clock { font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.cd-box .cd-expired { display: none; }
+.cd-box .cd-expired p { margin-bottom: 8px; }
+.cd-box .cd-expired .pill-btn { margin-top: 4px; }
+.cd-box.is-expired { background: rgba(220, 38, 38, .16); }
+.cd-box.is-expired .cd-live { display: none; }
+.cd-box.is-expired .cd-expired { display: block; }
+#mQrisOut .cd-box { color: #fff; background: rgba(251, 191, 36, .25); }
+#mQrisOut .cd-box.is-expired { background: rgba(220, 38, 38, .35); }
+.qr-expired { opacity: .35; filter: grayscale(1); }
+.qris-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 10px 0 0; }
+.qris-actions .pill-btn { background: rgba(255, 255, 255, .14); color: #fff; border: 1.5px solid rgba(255, 255, 255, .7); }
+.akun-grid { display: grid; gap: 12px; }
+.akun-grid .akun-box { margin-top: 0; }
+@media (min-width: 720px) { .akun-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.guide-box { margin-top: 14px; padding: 16px; border-radius: 16px; border: 1.5px solid rgba(59, 130, 246, .35); background: rgba(59, 130, 246, .08); }
+.garansi-line { margin-top: 14px; font-size: .92rem; padding: 10px 14px; border-radius: 12px; background: rgba(16, 185, 129, .1); }
