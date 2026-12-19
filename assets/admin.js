@@ -254,7 +254,8 @@ $("ord-table").addEventListener("click", async e => {
     if (text === null) return;
     if (!text.trim()) return showToast("Data akun tidak boleh kosong");
     try {
-      await api.update("orders", `invoice=eq.${encodeURIComponent(inv)}`, { delivered_data: text.trim() });
+      const updated = await api.update("orders", `invoice=eq.${encodeURIComponent(inv)}`, { delivered_data: text.trim() });
+      if (!Array.isArray(updated) || updated.length === 0) throw new Error("Tidak ada data yang tersimpan (cek izin/RLS tabel orders di Supabase)");
       showToast("Akun dikirim ke halaman Cek Pesanan pembeli.");
       await loadOrders();
     } catch (ex) { showToast("Gagal mengirim akun: " + ex.message); }
