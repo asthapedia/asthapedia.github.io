@@ -92,7 +92,7 @@ function qrImageUrl(payload) {
 // =========================================================================
 const STORE_CONFIG = {
   supabaseUrl: "https://dmesvkvgqmkffmbejwja.supabase.co",
-  supabaseKey: "GANTI_DENGAN_PUBLISHABLE_KEY", // Publishable key (BUKAN secret key)
+  supabaseKey: "sb_publishable_hTrjSrwCYxV8ukXY-pz2Pw_kTV1wORN", // Publishable key (BUKAN secret key)
   discordInviteUrl: "https://discord.gg/mw7rJ5QQGf",
   telegramUser: "asthapedia",
   whatsappNumber: "6285142295560"
