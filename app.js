@@ -40,7 +40,9 @@ function mapCatalogItem(p, sold) {
     featured: false,
     manual,
     fromBot: String(p.id).startsWith("BOT-"),
-    icon: p.icon || ""
+    icon: p.icon || "",
+    desc: String(p.description || "").replace(/\*\*/g, "").trim(),
+    warranty: Number(p.warranty_days || 0)
   };
 }
 
@@ -234,7 +236,8 @@ function injectDrawer() {
     { href: "index.html", label: "Beranda", ico: "🏠", id: "beranda" },
     { href: "katalog.html", label: "Katalog", ico: "🛒", id: "katalog" },
     { href: "pesanan.html", label: "Cek Pesanan & Garansi", ico: "📦", id: "pesanan" },
-    { href: "panduan.html", label: "Panduan Cara Beli", ico: "📘", id: "panduan" }
+    { href: "panduan.html", label: "Panduan Cara Beli", ico: "📘", id: "panduan" },
+    { href: "sk.html", label: "Syarat & Ketentuan", ico: "📜", id: "sk" }
   ];
   const contact = [
     { href: `https://wa.me/${STORE_CONFIG.whatsappNumber}`, label: "WhatsApp Admin", ico: "💬" },
@@ -471,6 +474,11 @@ function filterOrderStatus(status, btn) {
   renderOrders();
 }
 
+
+function escHtml(text) {
+  return String(text ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
 async function lookupOrder() {
   const inv = document.getElementById("lkInvoice").value.trim();
   const contact = document.getElementById("lkContact").value.trim();
@@ -489,6 +497,19 @@ async function lookupOrder() {
       total: o.r_total, status: o.r_status === "Selesai" ? "sent" : "processing",
       statusLabel: labels[o.r_status] || o.r_status, steps: buildOrderSteps(o.r_status)
     });
+    if (o.r_status === "Selesai") {
+      if (o.r_delivered) {
+        box.insertAdjacentHTML("beforeend", `<div class="card-note" style="margin-top:10px;">
+          <p style="font-weight:700;">📦 Detail akun Anda</p>
+          <pre style="white-space:pre-wrap;word-break:break-all;background:rgba(148,163,184,.15);padding:12px;border-radius:12px;font-size:.9rem;margin-top:6px;">${escHtml(o.r_delivered)}</pre>
+          <p style="font-size:.8rem;opacity:.8;margin-top:6px;">Simpan detail ini dengan aman. Jangan mengubah password akun.</p>
+        </div>`);
+      } else {
+        box.insertAdjacentHTML("beforeend", `<div class="card-note" style="margin-top:10px;"><p>⏳ Pembayaran sudah diterima. Admin sedang menyiapkan akun Anda, detailnya akan muncul di sini.</p></div>`);
+      }
+      const claimMsg = `Halo Admin Asthapedia, saya ingin klaim garansi.\nInvoice: ${o.r_invoice}\nProduk: ${o.r_product}\nKendala: `;
+      box.insertAdjacentHTML("beforeend", `<a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(claimMsg)}" target="_blank" rel="noopener noreferrer" class="pill-btn outline" style="display:block;text-align:center;margin-top:10px;">🛡️ Klaim Garansi via WhatsApp</a>`);
+    }
     if (o.r_status === "Menunggu Pembayaran" || o.r_status === "Diproses") {
       box.insertAdjacentHTML("beforeend", `<div class="card-note" style="margin-top:8px;">
         <p style="font-size:.9rem;">Sudah transfer tetapi belum terkonfirmasi? Kirim konfirmasi ke admin:</p>
@@ -553,6 +574,7 @@ function ensureModal() {
         <button type="button" class="m-close" onclick="closeItem()" aria-label="Tutup">✕</button>
         <div class="p-badge" id="mCat">KATEGORI</div>
         <h2 id="mTitle" style="font-size:1.3rem;font-weight:800;margin:6px 0;">Nama Produk</h2>
+        <p id="mDesc" style="font-size:.86rem;color:#E6F0F8;line-height:1.55;margin-bottom:10px;display:none;"></p>
         <p style="font-size:0.82rem;color:#E6F0F8;line-height:1.5;">
           Masukkan username Discord atau email Anda, lalu lanjutkan pemesanan melalui kanal di bawah.
         </p>
@@ -562,6 +584,7 @@ function ensureModal() {
           <div class="spec-row"><span>Status Ketersediaan</span><strong id="mStock">Tersedia</strong></div>
           <div class="spec-row"><span>Total Terjual</span><strong id="mSold">0 Terjual</strong></div>
           <div class="spec-row"><span>Metode Bayar</span><strong>QRIS / E-Wallet / Bank</strong></div>
+          <div class="spec-row"><span>Garansi</span><strong id="mWarranty">-</strong></div>
         </div>
 
         <div class="modal-input-box">
@@ -603,6 +626,10 @@ function openItem(id) {
   document.getElementById("mStock").textContent = d.stock;
   document.getElementById("mStock").style.color = d.available ? "var(--success)" : "var(--danger)";
   document.getElementById("mSold").textContent = `${d.sold.toLocaleString("id-ID")} Terjual`;
+  const descEl = document.getElementById("mDesc");
+  descEl.textContent = d.desc || "";
+  descEl.style.display = d.desc ? "block" : "none";
+  document.getElementById("mWarranty").textContent = d.warranty ? `${d.warranty} hari` : "Tidak ada garansi";
 
   const msg = encodeURIComponent(`Halo Admin Asthapedia, saya ingin order:\n• Layanan: ${d.title} (${d.cat})\n• Harga: Mulai ${formatRupiah(d.price)}\n• Metode: QRIS`);
   document.getElementById("mWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${msg}`;
