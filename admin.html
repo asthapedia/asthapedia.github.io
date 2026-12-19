@@ -6,6 +6,14 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Panel Admin — Asthapedia</title>
   <link rel="stylesheet" href="assets/admin.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3b5998">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Admin">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
 </head>
 <body>
 <header class="site-header">
@@ -14,6 +22,8 @@
     <div class="header-actions">
       <a href="index.html" class="btn btn-outline btn-sm">Lihat Toko</a>
       <button id="theme-toggle" class="icon-btn" type="button">Mode Malam</button>
+      <button id="install-btn" class="btn btn-outline btn-sm" type="button" style="display:none;">📲 Pasang</button>
+      <button id="notif-btn" class="btn btn-outline btn-sm" type="button">🔔 Aktifkan</button>
       <button id="logout-btn" class="btn btn-outline btn-sm" type="button" style="display:none;">Keluar</button>
     </div>
   </div>
@@ -165,5 +175,36 @@
 </nav>
 <script src="assets/admin-core.js"></script>
 <script src="assets/admin.js"></script>
+<script>
+  // Daftarkan service worker agar panel bisa dibuka cepat dan dipasang
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
+  // Tombol pasang: Android memakai prompt bawaan, iPhone memakai petunjuk Safari
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("install-btn");
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (!isStandalone) {
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "inline-flex";
+    });
+    if (isIOS) installBtn.style.display = "inline-flex";
+  }
+  installBtn.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+      return;
+    }
+    alert("Di iPhone: buka halaman ini di Safari, tekan ikon Bagikan (kotak dengan panah ke atas), lalu pilih \"Tambah ke Layar Utama\". Setelah itu buka aplikasi dari layar utama.");
+  });
+  window.addEventListener("appinstalled", () => { installBtn.style.display = "none"; });
+</script>
 </body>
 </html>
