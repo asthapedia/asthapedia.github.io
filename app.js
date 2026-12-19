@@ -1,15 +1,101 @@
+
 // =========================================================================
-// KONFIGURASI ASTHAPEDIA (TANPA CLOUDFLARE TUNNEL — LANGSUNG VIA GITHUB & WEBHOOK)
-// 1. Jika ingin order dari web otomatis masuk ke channel Discord, isi discordWebhookUrl.
-// 2. Bot Discord di Pterodactyl cukup update file orders.json di repo GitHub Anda,
-//    maka halaman pesanan.html otomatis menampilkan status terbaru tanpa tunnel!
+// SUPABASE: katalog, pesanan, dan pembayaran QRIS (sumber data sama dengan bot)
+// =========================================================================
+async function sbRequest(path, { method = "GET", body, headers = {} } = {}) {
+  const res = await fetch(STORE_CONFIG.supabaseUrl + path, {
+    method,
+    headers: { apikey: STORE_CONFIG.supabaseKey, Authorization: "Bearer " + STORE_CONFIG.supabaseKey, "Content-Type": "application/json", ...headers },
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (!res.ok) throw new Error((data && (data.message || data.msg || data.hint)) || ("Error " + res.status));
+  return data;
+}
+const sbSelect = (table, query) => sbRequest(`/rest/v1/${table}?${query}`);
+const sbRpc = (name, body = {}) => sbRequest(`/rest/v1/rpc/${name}`, { method: "POST", body });
+
+async function loadSettings() {
+  const rows = await sbSelect("settings", "select=key,value");
+  return Object.fromEntries(rows.map(r => [r.key, r.value]));
+}
+
+function mapCatalogItem(p, sold) {
+  const manual = p.delivery_mode === "manual";
+  const hasOld = Number(p.old_price) > Number(p.price);
+  const discount = hasOld ? `-${Math.round((1 - p.price / p.old_price) * 100)}%` : null;
+  const available = manual || p.stock > 0;
+  return {
+    id: p.id,
+    cat: String(p.category || "UMUM").toUpperCase(),
+    title: p.name,
+    price: p.price,
+    oldPrice: hasOld ? p.old_price : null,
+    discount,
+    sold: sold || 0,
+    stock: manual ? "Proses manual" : (p.stock > 0 ? `Stok ${p.stock}` : "Stok habis"),
+    available,
+    featured: false,
+    manual,
+    fromBot: String(p.id).startsWith("BOT-"),
+    icon: p.icon || ""
+  };
+}
+
+async function loadCatalog() {
+  try {
+    const [products, stats] = await Promise.all([
+      sbSelect("products", "select=*&active=eq.true&order=created_at.desc"),
+      sbRpc("product_stats").catch(() => [])
+    ]);
+    const soldMap = Object.fromEntries((stats || []).map(s => [s.product_id, s.sold]));
+    catalogData = products.map(p => mapCatalogItem(p, soldMap[p.id]));
+    catalogData.filter(i => i.discount).sort((a, b) => b.sold - a.sold).slice(0, 2).forEach(i => { i.featured = true; });
+  } catch (e) {
+    showToast("Gagal memuat katalog: " + e.message);
+  }
+  renderBentoFeatured();
+  renderCatalog();
+}
+
+// Pembuatan QRIS dinamis (sama dengan website uji coba)
+function qrisCRC16(str) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < str.length; i++) {
+    crc ^= str.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4, "0");
+}
+function buildDynamicQris(staticQris, amount) {
+  if (!staticQris || !staticQris.startsWith("000201")) return "";
+  let clean = staticQris.trim();
+  const crcIdx = clean.lastIndexOf("6304");
+  if (crcIdx !== -1) clean = clean.slice(0, crcIdx);
+  clean = clean.replace("010211", "010212");
+  const nominal = String(Math.round(Number(amount || 0)));
+  const tag54 = "54" + String(nominal.length).padStart(2, "0") + nominal;
+  const idx = clean.indexOf("5802ID");
+  if (idx === -1) return "";
+  const payload = clean.slice(0, idx) + tag54 + clean.slice(idx) + "6304";
+  return payload + qrisCRC16(payload);
+}
+function qrImageUrl(payload) {
+  return "https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=" + encodeURIComponent(payload);
+}
+
+// =========================================================================
+// KONFIGURASI ASTHAPEDIA
+// Katalog dan pesanan dibaca dari Supabase yang sama dengan bot Discord.
 // =========================================================================
 const STORE_CONFIG = {
-  discordWebhookUrl: "", // Opsional: isi URL Webhook channel Discord Anda
+  supabaseUrl: "https://dmesvkvgqmkffmbejwja.supabase.co",
+  supabaseKey: "GANTI_DENGAN_PUBLISHABLE_KEY", // Publishable key (BUKAN secret key)
   discordInviteUrl: "https://discord.gg/mw7rJ5QQGf",
   telegramUser: "asthapedia",
-  whatsappNumber: "6285142295560",
-  ordersJsonUrl: "orders.json"
+  whatsappNumber: "6285142295560"
 };
 
 const heroSlides = [
@@ -78,104 +164,9 @@ function goHeroSlide(idx) {
   updateHeroSlide(idx);
 }
 
-const catalogData = [
-  { id: 1, cat: "PRODUCTIVITY", title: "Muse AI", price: 10000, oldPrice: null, discount: null, sold: 34, stock: "Stok 6", available: true, featured: false },
-  { id: 2, cat: "PRODUCTIVITY", title: "CapCut Pro", price: 24000, oldPrice: 35000, discount: "-31%", sold: 2421, stock: "Sisa 1", available: true, featured: true },
-  { id: 3, cat: "PRODUCTIVITY", title: "ChatGPT Premium", price: 160000, oldPrice: 350000, discount: "-54%", sold: 2616, stock: "Sisa 2", available: true, featured: true },
-  { id: 4, cat: "MUSIC", title: "Spotify Premium", price: 50000, oldPrice: 75000, discount: "-33%", sold: 384, stock: "Sisa 3", available: true, featured: true },
-  { id: 5, cat: "PRODUCTIVITY", title: "Canva Premium", price: 5000, oldPrice: 10000, discount: "-50%", sold: 1583, stock: "Stok 27", available: true, featured: true },
-  { id: 6, cat: "PRODUCTIVITY", title: "Getcontact Premium", price: 7000, oldPrice: 21000, discount: "-67%", sold: 299, stock: "Sisa 5", available: true, featured: true },
-  { id: 7, cat: "STREAMING", title: "Prime Video", price: 12000, oldPrice: 20000, discount: "-40%", sold: 108, stock: "Stok 24", available: true, featured: false },
-  { id: 8, cat: "UTILITY", title: "I Love PDF", price: 7000, oldPrice: 20000, discount: "-65%", sold: 38, stock: "Stok 26", available: true, featured: false },
-  { id: 9, cat: "EDUCATION", title: "Microsoft Office 365", price: 30000, oldPrice: 100000, discount: "-70%", sold: 235, stock: "Stok 231", available: true, featured: true },
-  { id: 10, cat: "UTILITY", title: "Windows 10 / 11 Pro", price: 25000, oldPrice: 50000, discount: "-50%", sold: 32, stock: "Sisa 1", available: true, featured: false },
-  { id: 11, cat: "EDUCATION", title: "Microsoft Project", price: 50000, oldPrice: 120000, discount: "-58%", sold: 4, stock: "Stok 80", available: true, featured: false },
-  { id: 12, cat: "EDUCATION", title: "Microsoft Visio", price: 50000, oldPrice: 120000, discount: "-58%", sold: 2, stock: "Stok 80", available: true, featured: false },
-  { id: 13, cat: "PRODUCTIVITY", title: "Figma Pro", price: 100000, oldPrice: 200000, discount: "-50%", sold: 0, stock: "Sisa 5", available: true, featured: false },
-  { id: 14, cat: "STREAMING", title: "Bstation", price: 12000, oldPrice: 15000, discount: "-20%", sold: 98, stock: "Stok 12", available: true, featured: false },
-  { id: 15, cat: "PRODUCTIVITY", title: "Scribd", price: 6000, oldPrice: 10000, discount: "-40%", sold: 80, stock: "Stok 18", available: true, featured: false },
-  { id: 16, cat: "UTILITY", title: "HMA VPN", price: 6000, oldPrice: 15000, discount: "-60%", sold: 172, stock: "Stok 53", available: true, featured: false },
-  { id: 17, cat: "UTILITY", title: "Express VPN", price: 3500, oldPrice: 15000, discount: "-77%", sold: 169, stock: "Stok 64", available: true, featured: false },
-  { id: 18, cat: "PRODUCTIVITY", title: "Wink Premium", price: 4000, oldPrice: 8000, discount: "-50%", sold: 93, stock: "Stok 51", available: true, featured: false },
-  { id: 19, cat: "PRODUCTIVITY", title: "Remini Premium", price: 3500, oldPrice: null, discount: null, sold: 11, stock: "Stok 32", available: true, featured: false },
-  { id: 20, cat: "STREAMING", title: "Youku Premium", price: 8000, oldPrice: 10000, discount: "-20%", sold: 15, stock: "Stok 16", available: true, featured: false },
-  { id: 21, cat: "PRODUCTIVITY", title: "Gemini Pro + GDrive 2TB", price: 15000, oldPrice: null, discount: null, sold: 24, stock: "Habis", available: false, featured: false },
-  { id: 22, cat: "STREAMING", title: "Netflix", price: 25000, oldPrice: 50000, discount: "-50%", sold: 412, stock: "Habis", available: false, featured: false },
-  { id: 23, cat: "PRODUCTIVITY", title: "Claude Pro", price: 160000, oldPrice: 250000, discount: "-36%", sold: 45, stock: "Habis", available: false, featured: false },
-  { id: 24, cat: "STREAMING", title: "Disney+ Hotstar", price: 15000, oldPrice: 30000, discount: "-50%", sold: 199, stock: "Habis", available: false, featured: false },
-  { id: 25, cat: "MUSIC", title: "YouTube Premium", price: 4500, oldPrice: 10000, discount: "-55%", sold: 739, stock: "Habis", available: false, featured: false },
-  { id: 26, cat: "MUSIC", title: "Apple Music", price: 2500, oldPrice: 10000, discount: "-75%", sold: 127, stock: "Habis", available: false, featured: false },
-  { id: 27, cat: "STREAMING", title: "Vidio Platinum", price: 15000, oldPrice: null, discount: null, sold: 414, stock: "Habis", available: false, featured: false },
-  { id: 28, cat: "STREAMING", title: "Viu Premium", price: 3000, oldPrice: null, discount: null, sold: 184, stock: "Habis", available: false, featured: false },
-  { id: 29, cat: "PRODUCTIVITY", title: "Alight Motion", price: 2000, oldPrice: 5000, discount: "-60%", sold: 69, stock: "Habis", available: false, featured: false },
-  { id: 30, cat: "PRODUCTIVITY", title: "Zoom Premium", price: 4000, oldPrice: 10000, discount: "-60%", sold: 177, stock: "Habis", available: false, featured: false },
-  { id: 31, cat: "UTILITY", title: "Surfshark VPN", price: 25000, oldPrice: 35000, discount: "-29%", sold: 1, stock: "Habis", available: false, featured: false },
-  { id: 32, cat: "PRODUCTIVITY", title: "PicsArt Pro", price: 3500, oldPrice: 5000, discount: "-30%", sold: 18, stock: "Habis", available: false, featured: false },
-  { id: 33, cat: "PRODUCTIVITY", title: "Meitu Premium", price: 4000, oldPrice: null, discount: null, sold: 128, stock: "Habis", available: false, featured: false },
-  { id: 34, cat: "UTILITY", title: "TradingView Premium", price: 15000, oldPrice: null, discount: null, sold: 14, stock: "Habis", available: false, featured: false },
-  { id: 35, cat: "STREAMING", title: "WeTV VIP", price: 10000, oldPrice: 12000, discount: "-17%", sold: 2, stock: "Habis", available: false, featured: false },
-  { id: 36, cat: "PRODUCTIVITY", title: "Leonardo AI", price: 18000, oldPrice: 25000, discount: "-28%", sold: 19, stock: "Habis", available: false, featured: false },
-  { id: 37, cat: "STREAMING", title: "Crunchyroll", price: 8000, oldPrice: 15000, discount: "-47%", sold: 36, stock: "Habis", available: false, featured: false },
-  { id: 38, cat: "STREAMING", title: "Loklok", price: 15000, oldPrice: 25000, discount: "-40%", sold: 6, stock: "Habis", available: false, featured: false },
-  { id: 39, cat: "UTILITY", title: "VCC Trial Aplikasi", price: 5000, oldPrice: null, discount: null, sold: 9, stock: "Habis", available: false, featured: false },
-  { id: 40, cat: "PRODUCTIVITY", title: "Grok AI", price: 5000, oldPrice: 7000, discount: "-29%", sold: 104, stock: "Habis", available: false, featured: false },
-  { id: 41, cat: "PRODUCTIVITY", title: "Kiro AI", price: 17000, oldPrice: 30000, discount: "-43%", sold: 34, stock: "Habis", available: false, featured: false },
-  { id: 42, cat: "PRODUCTIVITY", title: "Devin AI Windsurf", price: 7000, oldPrice: 10000, discount: "-30%", sold: 89, stock: "Habis", available: false, featured: false },
-  { id: 43, cat: "STREAMING", title: "HBO MAX", price: 7000, oldPrice: 15000, discount: "-53%", sold: 11, stock: "Habis", available: false, featured: false },
-  { id: 44, cat: "STREAMING", title: "iQiyi", price: 8000, oldPrice: 10000, discount: "-20%", sold: 0, stock: "Habis", available: false, featured: false },
-  { id: 45, cat: "STREAMING", title: "Drakor ID", price: 8000, oldPrice: 15000, discount: "-47%", sold: 0, stock: "Habis", available: false, featured: false },
-  { id: 46, cat: "PRODUCTIVITY", title: "CamScanner", price: 1000, oldPrice: 10000, discount: "-90%", sold: 1, stock: "Habis", available: false, featured: false },
-  { id: 47, cat: "DOMAIN", title: "Domain Murah", price: 25000, oldPrice: 100000, discount: "-75%", sold: 15, stock: "Habis", available: false, featured: false },
-  { id: 48, cat: "UTILITY", title: "Upcloud", price: 15000, oldPrice: 50000, discount: "-70%", sold: 2, stock: "Habis", available: false, featured: false },
-  { id: 49, cat: "PRODUCTIVITY", title: "Adobe Creative Cloud", price: 30000, oldPrice: 50000, discount: "-40%", sold: 4, stock: "Habis", available: false, featured: false },
-  { id: 50, cat: "UTILITY", title: "GitHub Copilot", price: 40000, oldPrice: 50000, discount: "-20%", sold: 5, stock: "Habis", available: false, featured: false },
-  { id: 51, cat: "EDUCATION", title: "GitHub Student", price: 35000, oldPrice: 50000, discount: "-30%", sold: 7, stock: "Habis", available: false, featured: false }
-];
+let catalogData = []; // diisi dari Supabase (hasil sinkronisasi bot)
 
-let ordersData = [
-  {
-    orderId: "AST-20261212-01",
-    product: "CapCut Pro (1 Bulan)",
-    buyer: "Rizky A. (Discord)",
-    channel: "Discord",
-    total: 24015,
-    status: "sent",
-    statusLabel: "Sudah Dikirim",
-    steps: [
-      { state: "done", title: "Pembayaran QRIS Terverifikasi", desc: "Mutasi pembayaran Rp 24.015 masuk otomatis.", time: "22.10 WIB" },
-      { state: "done", title: "Penyiapan Akun & Lisensi", desc: "Sistem mengambil stok akun CapCut Pro terenkripsi.", time: "22.11 WIB" },
-      { state: "done", title: "Pesanan Sudah Dikirim", desc: "Invoice dan detail akun telah terkirim ke DM pembeli.", time: "22.12 WIB" }
-    ]
-  },
-  {
-    orderId: "AST-20261212-02",
-    product: "Canva Premium (Invite Tim)",
-    buyer: "Nadia P. (WhatsApp)",
-    channel: "WhatsApp",
-    total: 5012,
-    status: "processing",
-    statusLabel: "Sedang Diproses",
-    steps: [
-      { state: "done", title: "Pembayaran QRIS Terverifikasi", desc: "Pembayaran Rp 5.012 berhasil dikonfirmasi.", time: "22.28 WIB" },
-      { state: "active", title: "Sedang Diproses Admin", desc: "Admin sedang mengirimkan tautan undangan tim ke email pembeli (estimasi 1–3 menit).", time: "Sekarang" },
-      { state: "pending", title: "Pengiriman & Konfirmasi Garansi", desc: "Bukti aktivasi akan dikirimkan melalui chat WhatsApp.", time: "Menunggu" }
-    ]
-  },
-  {
-    orderId: "AST-20261212-03",
-    product: "ChatGPT Premium",
-    buyer: "@fajar_dev (Telegram)",
-    channel: "Telegram",
-    total: 160021,
-    status: "processing",
-    statusLabel: "Sedang Diproses",
-    steps: [
-      { state: "done", title: "Pembayaran QRIS Diterima", desc: "Transaksi Rp 160.021 tercatat pada sistem.", time: "22.31 WIB" },
-      { state: "active", title: "Sedang Diproses Sistem", desc: "Pengecekan ketersediaan slot & aktivasi akun privat.", time: "Sekarang" },
-      { state: "pending", title: "Pengiriman ke Telegram", desc: "Detail akses akan otomatis masuk ke bot/chat Telegram.", time: "Menunggu" }
-    ]
-  }
-];
+let ordersData = [];
 
 let currentCategory = "all";
 let searchQuery = "";
@@ -240,7 +231,7 @@ function renderBentoFeatured() {
 
   const topTwo = catalogData.filter(item => item.featured).slice(0, 2);
   container.innerHTML = topTwo.map(item => `
-    <div class="vertical-prod-card" onclick="openItem(${item.id})">
+    <div class="vertical-prod-card" onclick="openItem('${item.id}')">
       <div class="vp-top">
         <span class="vp-cat">${item.cat}</span>
         ${item.discount ? `<span class="vp-disc">${item.discount}</span>` : ''}
@@ -256,7 +247,7 @@ function renderBentoFeatured() {
 
 function createProductCardHTML(item) {
   return `
-    <div class="prod-card ${item.available ? '' : 'soldout'}" onclick="openItem(${item.id})">
+    <div class="prod-card ${item.available ? '' : 'soldout'}" onclick="openItem('${item.id}')">
       <div>
         <div class="p-top">
           <span class="p-badge">${item.cat}</span>
@@ -343,22 +334,9 @@ function resetCatalogFilter() {
 }
 
 // =========================================================================
-// STATUS PESANAN (MEMBACA orders.json DARI REPOSITORY GITHUB)
+// STATUS PESANAN
 // =========================================================================
-async function loadOrdersFromJson() {
-  try {
-    const res = await fetch(`${STORE_CONFIG.ordersJsonUrl}?t=${Date.now()}`, { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
-        ordersData = data;
-      }
-    }
-  } catch (e) {
-    // Tetap gunakan data contoh bawaan jika dibuka lokal tanpa server HTTP
-  }
-  renderOrders();
-}
+async function loadOrdersFromJson() { /* tidak dipakai lagi: pesanan dicek lewat lookupOrder() */ }
 
 function createOrderCardHTML(order) {
   const isSent = order.status === "sent";
@@ -401,6 +379,38 @@ function filterOrderStatus(status, btn) {
   if (btn) btn.classList.add("active");
   renderOrders();
 }
+
+async function lookupOrder() {
+  const inv = document.getElementById("lkInvoice").value.trim();
+  const contact = document.getElementById("lkContact").value.trim();
+  const box = document.getElementById("orderList");
+  if (!inv || !contact) return showToast("Isi nomor invoice dan kontak");
+  try {
+    const rows = await sbRpc("lookup_order", { p_invoice: inv, p_contact: contact });
+    if (!rows.length) {
+      box.innerHTML = `<div class="empty-state"><strong>Pesanan tidak ditemukan</strong><p style="font-size:0.82rem;margin-top:4px;">Pastikan invoice dan kontak sesuai saat pemesanan.</p></div>`;
+      return;
+    }
+    const o = rows[0];
+    const labels = { "Menunggu Pembayaran": "Menunggu Pembayaran", "Diproses": "Sedang Diproses", "Selesai": "Sudah Dikirim", "Dibatalkan": "Dibatalkan", "Perlu Refund": "Perlu Refund (hubungi admin)" };
+    box.innerHTML = createOrderCardHTML({
+      orderId: o.r_invoice, product: o.r_product, buyer: "Pelanggan", channel: "Web",
+      total: o.r_total, status: o.r_status === "Selesai" ? "sent" : "processing",
+      statusLabel: labels[o.r_status] || o.r_status, steps: buildOrderSteps(o.r_status)
+    });
+  } catch (e) {
+    showToast(e.message);
+  }
+}
+
+function buildOrderSteps(status) {
+  const paid = { state: "done", title: "Pembayaran QRIS Terverifikasi", desc: "Pembayaran sudah diterima.", time: "" };
+  if (status === "Menunggu Pembayaran") return [{ state: "active", title: "Menunggu Pembayaran", desc: "Transfer sesuai nominal termasuk kode unik.", time: "" }];
+  if (status === "Diproses") return [paid, { state: "active", title: "Sedang Diproses", desc: "Pesanan sedang disiapkan oleh sistem.", time: "" }];
+  if (status === "Selesai") return [paid, { state: "done", title: "Pesanan Diproses", desc: "Pesanan sudah disiapkan.", time: "" }, { state: "done", title: "Pesanan Sudah Dikirim", desc: "Detail pesanan tersedia di admin atau bot.", time: "" }];
+  return [{ state: "active", title: labelFor(status), desc: "Hubungi admin jika ada pertanyaan.", time: "" }];
+}
+function labelFor(status) { return status || "Status"; }
 
 function renderOrders() {
   const orderList = document.getElementById("orderList");
@@ -463,6 +473,14 @@ function ensureModal() {
           <input type="text" id="mBuyerInput" placeholder="Contoh: astha#1234 atau email@gmail.com" />
         </div>
 
+        <div class="modal-input-box" id="mQrisIn" style="display:none;">
+          <label for="mNameInput">Nama Pembeli</label>
+          <input type="text" id="mNameInput" placeholder="Nama Anda" />
+          <label for="mContactInput">Nomor WhatsApp / Username Telegram</label>
+          <input type="text" id="mContactInput" placeholder="08xxxxxxxxxx atau @username" />
+        </div>
+        <div id="mQrisOut" style="display:none;text-align:center;color:#fff;margin-bottom:10px;"></div>
+        <button type="button" id="mQrisBtn" onclick="startQrisCheckout()" class="pill-btn solid" style="display:none;width:100%;padding:12px;margin-bottom:9px;">💳 Bayar via QRIS</button>
         <div style="display:flex;flex-direction:column;gap:9px;">
           <button type="button" onclick="orderViaDiscord()" class="pill-btn solid" style="background:#1E293B;width:100%;padding:12px;">
             🚀 Order via Discord
@@ -494,7 +512,46 @@ function openItem(id) {
   document.getElementById("mWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${msg}`;
   document.getElementById("mTgBtn").href = `https://t.me/${STORE_CONFIG.telegramUser}?text=${msg}`;
 
+  // Produk otomatis dari bot: pesan lewat Discord/Telegram. Produk manual & web: bayar QRIS di web.
+  const showQris = (!d.fromBot || d.manual) && d.available;
+  document.getElementById("mQrisBtn").style.display = showQris ? "block" : "none";
+  document.getElementById("mQrisIn").style.display = "none";
+  document.getElementById("mQrisOut").style.display = "none";
+  document.getElementById("mQrisOut").innerHTML = "";
+
   document.getElementById("itemModal").classList.add("open");
+}
+
+async function startQrisCheckout() {
+  const inputs = document.getElementById("mQrisIn");
+  if (inputs.style.display === "none") {
+    inputs.style.display = "block";
+    document.getElementById("mQrisBtn").textContent = "Lanjut Bayar QRIS";
+    return;
+  }
+  const name = document.getElementById("mNameInput").value.trim();
+  const contact = document.getElementById("mContactInput").value.trim();
+  if (name.length < 2 || contact.length < 5) return showToast("Isi nama dan kontak dengan benar");
+  const btn = document.getElementById("mQrisBtn");
+  btn.disabled = true;
+  try {
+    const [row] = await sbRpc("create_order", { p_product_id: activeModalProduct.id, p_customer: name, p_contact: contact });
+    const settings = await loadSettings();
+    const payload = buildDynamicQris(settings.qris_static, row.r_total);
+    const out = document.getElementById("mQrisOut");
+    out.style.display = "block";
+    out.innerHTML = `
+      <p style="font-size:.85rem;">Invoice</p><p><strong>${row.r_invoice}</strong></p>
+      ${payload ? `<img src="${qrImageUrl(payload)}" alt="QRIS" style="width:220px;max-width:100%;background:#fff;padding:8px;border-radius:12px;">` : `<p>QRIS belum tersedia, silakan hubungi admin.</p>`}
+      <p style="margin-top:10px;">Transfer tepat <strong>${formatRupiah(row.r_total)}</strong><br>(termasuk kode unik ${row.r_unique})</p>
+      <p style="font-size:.8rem;opacity:.85;">Cek status di menu Pesanan dengan invoice dan kontak Anda.</p>`;
+    btn.style.display = "none";
+    inputs.style.display = "none";
+  } catch (e) {
+    showToast(e.message);
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 function closeItem() {
@@ -565,8 +622,7 @@ document.addEventListener("keydown", e => {
 document.addEventListener("DOMContentLoaded", () => {
   initTopNavigation();
   applyTheme(localStorage.getItem("asthapedia_theme") || "daylight");
-  renderBentoFeatured();
-  loadOrdersFromJson();
+  loadCatalog();
 
   const params = new URLSearchParams(window.location.search);
   const catParam = params.get("cat");
